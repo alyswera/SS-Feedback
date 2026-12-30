@@ -18,10 +18,49 @@
     * { box-sizing: border-box; }
     body {
       font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
-      background: #f1f5f9;
-      color: #1e293b;
+      background:
+        radial-gradient(ellipse 65% 55% at 10% 8%, rgba(13,148,136,0.16), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 92% 18%, rgba(56,189,248,0.16), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 80% 90%, rgba(245,158,11,0.14), transparent 58%),
+        radial-gradient(ellipse 50% 45% at 18% 85%, rgba(99,102,241,0.10), transparent 55%),
+        linear-gradient(180deg, #f3f6fb 0%, #eaf0f8 100%);
+      background-attachment: fixed;
+      color: #0f172a;
       margin: 0;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Apple-inspired Frosted Glass Surfaces */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 4px 24px rgba(15, 33, 55, 0.04);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 36px rgba(15, 33, 55, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.80);
+      box-shadow: 0 6px 20px rgba(15, 33, 55, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(45,212,191,0.34), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(251,191,36,0.22), transparent 42%),
+        linear-gradient(135deg, rgba(11,24,41,0.92) 0%, rgba(20,43,71,0.88) 58%, rgba(15,33,55,0.94) 100%);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 48px rgba(15, 33, 55, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     html[lang="en"] body {
       font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
@@ -62,7 +101,7 @@
 <body class="flex flex-col min-h-screen">
 
   <!-- Top Bar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+  <header class="glass-nav sticky top-0 z-40">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-[#0f2137] text-teal-400 flex items-center justify-center font-extrabold text-sm shrink-0 ltr">SS</div>
@@ -112,7 +151,7 @@
 
       <form id="reflectionForm" class="space-y-5">
         <!-- Name Card -->
-        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
           <label for="agentName" class="block font-extrabold text-[#0f2137] text-sm sm:text-base mb-2">
             <span data-i18n="qName">اسمك</span> <span class="text-rose-500">*</span>
           </label>
@@ -120,7 +159,7 @@
         </div>
 
         <!-- SECTION 1: SERVICE FIRST (Most Important) -->
-        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border-2 border-teal-200/80 space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 border border-teal-300/60 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-3.5">
             <div>
               <span class="inline-block text-[10px] font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec1Tag">01 • SERVICE FIRST</span>
@@ -147,7 +186,7 @@
         </div>
 
         <!-- SECTION 2: SALES & JANUARY READINESS -->
-        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/90 space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 border border-amber-300/60 space-y-5">
           <div class="border-b border-amber-100 pb-3.5">
             <span class="inline-block text-[10px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec2Tag">02 • SALES &amp; READINESS</span>
             <h2 class="text-lg font-extrabold text-[#0f2137] mt-1.5" data-i18n="sec2Title">الجزء الثاني: السيلز وجاهزية يناير</h2>
@@ -178,7 +217,7 @@
         </div>
 
         <!-- SECTION 3: QUICK SUPPORT & SINGLE OPTIONAL NOTE -->
-        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
           <div class="border-b border-slate-100 pb-3.5">
             <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec3Tag">03 • QUICK WRAP-UP</span>
             <h2 class="text-lg font-extrabold text-[#0f2137] mt-1.5" data-i18n="sec3Title">دعمك المطلوب وملاحظة سريعة</h2>
@@ -220,7 +259,7 @@
     <!-- RESULTS / EXECUTIVE DASHBOARD VIEW -->
     <section id="resultsView" class="hidden space-y-5">
       <!-- Action Toolbar -->
-      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 glass-card px-4 py-3 rounded-2xl">
         <div class="flex items-center gap-2.5">
           <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
             <span class="w-2 h-2 rounded-full bg-teal-500"></span>
@@ -235,7 +274,7 @@
       </div>
 
       <!-- Capturable Executive Report Area -->
-      <div id="reportCaptureArea" class="bg-slate-50 rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-6">
+      <div id="reportCaptureArea" class="glass-soft rounded-3xl p-4 sm:p-6 space-y-6">
         <!-- Executive Dark Header Banner -->
         <div class="hero-bg text-white rounded-2xl p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 shadow-md">
           <div class="space-y-1.5">
@@ -254,9 +293,12 @@
           </div>
         </div>
 
+        <!-- 1-Line Auto Executive Summary (for instant PNG scan) -->
+        <div id="execOneLiner" class="glass-card rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#0f2137] border-r-4 border-r-teal-600 leading-relaxed hidden"></div>
+
         <!-- Executive 4-KPI Summary Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-500" data-i18n="kpiMindset">متوسط وضوح الميندسيت</span>
               <span class="w-2.5 h-2.5 rounded-full bg-teal-500 shrink-0"></span>
@@ -270,7 +312,7 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-500" data-i18n="kpiConf">متوسط الثقة في يناير</span>
               <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
@@ -284,7 +326,7 @@
             </div>
           </div>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-slate-500" data-i18n="kpiServiceReady">نسبة الفهم القوي (4–5)</span>
               <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
@@ -308,7 +350,7 @@
         <!-- ANALYTICAL CORE: TWO BALANCED COLUMNS -->
         <div class="grid lg:grid-cols-2 gap-5">
           <!-- CARD 1: SERVICE READINESS -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
               <div>
                 <span class="inline-block text-[10px] font-extrabold text-teal-700 bg-teal-50 border border-teal-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">01 • SERVICE MINDSET</span>
@@ -326,7 +368,7 @@
           </div>
 
           <!-- CARD 2: SALES SKILLS & JANUARY READINESS -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+          <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
               <div>
                 <span class="inline-block text-[10px] font-extrabold text-amber-800 bg-amber-50 border border-amber-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">02 • SALES SKILLS</span>
@@ -347,7 +389,7 @@
         <!-- READINESS BREAKDOWN + COACHING PRIORITIES ROW -->
         <div class="grid lg:grid-cols-12 gap-5">
           <!-- Doughnut: January Readiness -->
-          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col">
             <div class="border-b border-slate-100 pb-3 mb-3">
               <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">03 • READINESS TIERS</span>
               <h2 class="text-base font-extrabold text-[#0f2137] mt-1.5" data-i18n="chartDevTitle">توزيع الجاهزية ليناير</h2>
@@ -358,7 +400,7 @@
           </div>
 
           <!-- Executive Insights -->
-          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col">
+          <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col">
             <div class="border-b border-slate-100 pb-3 mb-3.5">
               <span class="inline-block text-[10px] font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">04 • KEY TAKEAWAYS</span>
               <h2 class="text-base font-extrabold text-[#0f2137] mt-1.5" data-i18n="insightsTitle">ملخص التحليلات والاستنتاجات (Executive Insights)</h2>
@@ -367,24 +409,51 @@
           </div>
         </div>
 
-        <!-- SECTION 5: DETAILED AGENT RESPONSES TABLE -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <!-- SELF VS LEAD GAP CHART (renders cleanly when evaluations exist) -->
+        <div id="gapChartCard" class="glass-card rounded-2xl p-5 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-3 mb-3">
             <div>
-              <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">05 • INDIVIDUAL RESPONSES</span>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#0f2137] mt-1" data-i18n="tableTitle">جدول الردود التفصيلية</h2>
+              <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-white/80 border border-slate-200/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">SELF VS. LEAD</span>
+              <h2 class="text-base font-extrabold text-[#0f2137] mt-1" data-i18n="gapTitle">مقارنة تقييم الموظف لنفسه مقابل تقييم الفريق (Gap Check)</h2>
             </div>
-            <input id="searchInput" type="text" class="no-print px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-xs outline-none focus:border-teal-500 w-60 transition" data-i18n-placeholder="searchPlaceholder" placeholder="بحث بالاسم أو المحتوى..." />
+            <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span><span data-i18n="gapSelfLbl">تقييم الموظف</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#0f2137]"></span><span data-i18n="gapLeadLbl">تقييمك (Lead)</span></span>
+            </div>
           </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <div class="relative h-56">
+            <canvas id="gapChart"></canvas>
+          </div>
+        </div>
+
+        <!-- SECTION 5: DETAILED AGENT RESPONSES TABLE -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-white/80 border border-slate-200/80 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">05 • INDIVIDUAL RESPONSES</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#0f2137] mt-1" data-i18n="tableTitle">تقييم كل موظف بالتفصيل</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="tableLegend">دليل الألوان: <span class="font-bold text-teal-700">4–5 جاهز تماماً</span> • <span class="font-bold text-slate-600">3 قيد التطوير</span> • <span class="font-bold text-rose-600">1–2 يحتاج متابعة</span></p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2">
+              <div id="statusFilterGroup" class="inline-flex items-center bg-white/75 border border-slate-200/90 rounded-xl p-1 gap-0.5 text-[11px] font-bold">
+                <button type="button" data-filter="all" class="status-pill px-2.5 py-1 rounded-lg bg-[#0f2137] text-white transition" data-i18n="fltAll">الكل</button>
+                <button type="button" data-filter="ready" class="status-pill px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition" data-i18n="fltReady">جاهز</button>
+                <button type="button" data-filter="developing" class="status-pill px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition" data-i18n="fltDev">قيد التطوير</button>
+                <button type="button" data-filter="coaching" class="status-pill px-2.5 py-1 rounded-lg text-slate-600 hover:bg-slate-100 transition" data-i18n="fltCoach">يحتاج متابعة</button>
+              </div>
+              <input id="searchInput" type="text" class="px-3.5 py-2 rounded-xl border border-slate-300/80 bg-white/75 focus:bg-white text-xs outline-none focus:border-teal-500 w-48 transition" data-i18n-placeholder="searchPlaceholder" placeholder="بحث بالاسم..." />
+            </div>
+          </div>
+          <div class="overflow-x-auto border border-slate-200/80 rounded-2xl bg-white/70">
             <table class="w-full text-xs sm:text-sm text-right border-collapse">
               <thead class="bg-[#0f2137] text-white text-xs">
                 <tr>
-                  <th class="py-3 px-3.5 whitespace-nowrap font-bold w-[16%]" data-i18n="thName">الموظف</th>
-                  <th class="py-3 px-3 whitespace-nowrap text-center font-bold w-[18%]" data-i18n="thScores">السيرفس / يناير</th>
-                  <th class="py-3 px-3 font-bold w-[30%]" data-i18n="thSkills">أهم المهارات</th>
-                  <th class="py-3 px-3 font-bold w-[22%]" data-i18n="thDevelop">أولوية التطوير</th>
-                  <th class="py-3 px-3 text-center whitespace-nowrap font-bold w-[14%]" data-i18n="thDetails">التفاصيل</th>
+                  <th class="py-3.5 px-3.5 whitespace-nowrap font-bold" data-i18n="thNameClear">اسم الموظف</th>
+                  <th class="py-3.5 px-3 whitespace-nowrap text-center font-bold bg-teal-900/75" data-i18n="thSvcClear">فهم أسلوب السيرفس<br/><span class="text-[10px] font-normal text-teal-200">(من 5)</span></th>
+                  <th class="py-3.5 px-3 whitespace-nowrap text-center font-bold bg-amber-900/65" data-i18n="thJanClear">جاهزية السيلز ليناير<br/><span class="text-[10px] font-normal text-amber-200">(من 5)</span></th>
+                  <th class="py-3.5 px-3 font-bold" data-i18n="thSkillsClear">أهم المهارات المكتسبة</th>
+                  <th class="py-3.5 px-3 font-bold" data-i18n="thDevClear">نقطة التطوير المطلوبة</th>
+                  <th class="py-3.5 px-3 text-center whitespace-nowrap font-bold no-print" data-i18n="thActions">الإجراء</th>
                 </tr>
               </thead>
               <tbody id="responsesTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -411,7 +480,7 @@
         </div>
       </div>
 
-      <form id="evalForm" class="bg-white rounded-3xl p-6 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+      <form id="evalForm" class="glass-card rounded-3xl p-6 sm:p-7 space-y-6">
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label for="evalAgentName" class="block font-bold text-[#0f2137] text-sm mb-2">
@@ -489,7 +558,7 @@
       </div>
 
       <!-- Capturable Team Evaluation Report Area for Management -->
-      <div id="evalCaptureArea" class="bg-slate-50 rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div id="evalCaptureArea" class="glass-soft rounded-3xl p-4 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <span class="inline-block text-[10px] font-extrabold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr">TEAM STATUS REPORT</span>
@@ -590,6 +659,22 @@
         <div id="detDev" class="text-sm font-bold text-[#0f2137] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 break-words">—</div>
       </div>
       <div id="detNotesWrap" class="space-y-2.5 text-sm"></div>
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button id="detDeleteBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition" data-i18n="btnDeleteResp">حذف هذا التقييم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmDeleteModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl border border-rose-200">🗑</div>
+      <h3 class="text-lg font-extrabold text-[#0f2137]" data-i18n="delTitle">تأكيد حذف التقييم</h3>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" id="delMsgText">هل أنت متأكد إنك عايز تحذف هذا التقييم؟</p>
+      <div class="flex gap-2.5 pt-1">
+        <button id="delConfirmBtn" type="button" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm transition" data-i18n="btnConfirmDel">نعم، احذف</button>
+        <button id="delCancelBtn" type="button" class="flex-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold py-2.5 rounded-xl text-sm transition" data-i18n="btnCancel">إلغاء</button>
+      </div>
     </div>
   </div>
 
@@ -624,6 +709,8 @@
     let serviceChartObj = null;
     let salesChartObj = null;
     let readinessChartObj = null;
+    let gapChartObj = null;
+    let tableStatusFilter = 'all';
 
     const SKILL_OPTIONS = [
       { id: 'trust_discovery', ar: 'الثقة والاستماع (Trust & Discovery)', en: 'Trust & Discovery' },
@@ -643,7 +730,8 @@
       { id: 'consumption_schedule', ar: 'انتظام الحصص والجدول الثابت', en: 'Consumption & Fixed Schedule' },
       { id: 'trust_discovery', ar: 'بناء الثقة والاستماع الفعّال', en: 'Trust & Discovery' },
       { id: 'value_objections', ar: 'القيمة والتعامل مع الاعتراضات', en: 'Value & Objections' },
-      { id: 'referral_followup', ar: 'الـ Referral والمتابعة المنظمة', en: 'Referrals & Follow-Up' }
+      { id: 'referral_followup', ar: 'الـ Referral والمتابعة المنظمة', en: 'Referrals & Follow-Up' },
+      { id: 'none', ar: 'لا أحتاج تطوير محدد حالياً (جاهز)', en: 'No specific focus needed (Ready)' }
     ];
 
     const I18N = {
@@ -711,6 +799,22 @@
         qQuickNotePh: 'سطر واحد أو اتنين لو حابب تضيف حاجة...',
         thDetails: 'التفاصيل',
         btnViewDetails: 'عرض',
+        thNameClear: 'اسم الموظف',
+        thSvcClear: 'فهم أسلوب السيرفس (من 5)',
+        thJanClear: 'جاهزية السيلز ليناير (من 5)',
+        thSkillsClear: 'أهم المهارات المكتسبة',
+        thDevClear: 'نقطة التطوير المطلوبة',
+        thActions: 'الإجراء',
+        btnDeleteResp: 'حذف هذا التقييم',
+        delTitle: 'تأكيد حذف التقييم',
+        btnConfirmDel: 'نعم، احذف',
+        gapTitle: 'مقارنة تقييم الموظف لنفسه مقابل تقييمك (Gap Check)',
+        gapSelfLbl: 'تقييم الموظف',
+        gapLeadLbl: 'تقييمك (Lead)',
+        fltAll: 'الكل',
+        fltReady: 'جاهز (4–5)',
+        fltDev: 'قيد التطوير (3)',
+        fltCoach: 'يحتاج متابعة (1–2)',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'تقييمك للفترة اللي فاتت',
         qMindset: 'قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟',
@@ -832,6 +936,22 @@
         qQuickNotePh: 'One or two lines if you want to add anything...',
         thDetails: 'Details',
         btnViewDetails: 'View',
+        thNameClear: 'Agent Name',
+        thSvcClear: 'Service Mindset (1–5)',
+        thJanClear: 'Sales Readiness (1–5)',
+        thSkillsClear: 'Top Skills Applied',
+        thDevClear: 'Coaching Priority',
+        thActions: 'Actions',
+        btnDeleteResp: 'Delete Response',
+        delTitle: 'Confirm Deletion',
+        btnConfirmDel: 'Yes, Delete',
+        gapTitle: 'Self-Assessment vs. Lead Evaluation (Gap Check)',
+        gapSelfLbl: 'Agent Self',
+        gapLeadLbl: 'Lead Eval',
+        fltAll: 'All',
+        fltReady: 'Ready (4–5)',
+        fltDev: 'Developing (3)',
+        fltCoach: 'Needs Coaching (1–2)',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'Reflecting on the Transition Period',
         qMindset: 'How clearly do you understand and apply the "Sales Start with Service" mindset compared to Day 1?',
@@ -909,6 +1029,8 @@
     }
 
     function matchDevId(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (s === 'none' || s.includes('no specific') || s.includes('مش محتاج') || s.includes('لا أحتاج') || s.includes('nothing')) return 'none';
       return matchSkillId(raw);
     }
 
@@ -1001,6 +1123,8 @@
         const key = el.dataset.i18nPlaceholder;
         if (I18N[lang][key]) el.placeholder = I18N[lang][key];
       });
+      const leg = document.querySelector('[data-i18n="tableLegend"]');
+      if (leg) leg.innerHTML = lang === 'en' ? 'Score guide: <span class="font-bold text-teal-700">4–5 Ready</span> • <span class="font-bold text-slate-600">3 Developing</span> • <span class="font-bold text-rose-600">1–2 Needs Coaching</span>' : 'دليل الألوان: <span class="font-bold text-teal-700">4–5 جاهز تماماً</span> • <span class="font-bold text-slate-600">3 قيد التطوير</span> • <span class="font-bold text-rose-600">1–2 يحتاج متابعة</span>';
       renderSkills();
       renderDevSelect();
       // Keep table alignment anchored consistently
@@ -1544,6 +1668,16 @@
 
     document.getElementById('refreshDataBtn').addEventListener('click', fetchResponses);
     document.getElementById('searchInput').addEventListener('input', renderTableOnly);
+    document.querySelectorAll('.status-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tableStatusFilter = btn.dataset.filter;
+        document.querySelectorAll('.status-pill').forEach(b => {
+          const active = b.dataset.filter === tableStatusFilter;
+          b.className = 'status-pill px-2.5 py-1 rounded-lg transition ' + (active ? 'bg-[#0f2137] text-white' : 'text-slate-600 hover:bg-slate-100');
+        });
+        renderTableOnly();
+      });
+    });
 
     const SERVICE_SKILL_IDS = ['trust_discovery', 'consumption_schedule'];
     const SALES_SKILL_IDS = ['value_objections', 'referral_followup'];
@@ -1571,7 +1705,7 @@
           if (SERVICE_SKILL_IDS.includes(id)) serviceCounts[skillLabel(id)]++;
           if (SALES_SKILL_IDS.includes(id)) salesCounts[skillLabel(id)]++;
         });
-        if (r.developArea && r.developArea !== '—') {
+        if (r.developArea && r.developArea !== '—' && matchDevId(r.developArea) !== 'none') {
           const d = devLabel(r.developArea);
           devCounts[d] = (devCounts[d] || 0) + 1;
         }
@@ -1789,6 +1923,57 @@
         plugins: [doughnutCenterPlugin]
       });
 
+      // Auto-computed 1-Line Executive Summary
+      const oneLiner = document.getElementById('execOneLiner');
+      if (stats.n > 0) {
+        const focusTxt = stats.topDev ? shortBarLabel(stats.topDev[0]) : (lang === 'en' ? 'consistency' : 'الاستمرارية');
+        oneLiner.textContent = lang === 'en'
+          ? `Executive Summary: ${stats.serviceStrong}% of the team has strong Service clarity (${stats.avgMindset.toFixed(1)}/5 avg) and ${confStrong}% are ready for January (${stats.avgConf.toFixed(1)}/5 avg). Top coaching priority: ${focusTxt}.`
+          : `ملخص سريع: ${stats.serviceStrong}% من الفريق عندهم وضوح قوي للسيرفس (${stats.avgMindset.toFixed(1)}/5) و${confStrong}% جاهزين ليناير (${stats.avgConf.toFixed(1)}/5). أبرز أولوية تدريب حالياً: ${focusTxt}.`;
+        oneLiner.classList.remove('hidden');
+      } else {
+        oneLiner.classList.add('hidden');
+      }
+
+      // Self vs. Lead Gap Chart (shown only when matching evaluations exist)
+      const evals = loadEvaluations();
+      const matched = [];
+      allResponses.forEach(r => {
+        const ev = evals.find(e => e.name.trim().toLowerCase() === r.name.trim().toLowerCase());
+        if (ev) {
+          const selfAvg = Number(((r.mindsetScore + r.confidenceScore) / 2).toFixed(1));
+          matched.push({ name: r.name, selfAvg, leadAvg: Number(ev.avg) });
+        }
+      });
+      const gapCard = document.getElementById('gapChartCard');
+      if (matched.length > 0) {
+        gapCard.classList.remove('hidden');
+        if (gapChartObj) gapChartObj.destroy();
+        gapChartObj = new Chart(document.getElementById('gapChart'), {
+          type: 'bar',
+          data: {
+            labels: matched.map(m => m.name),
+            datasets: [
+              { label: lang === 'en' ? 'Agent Self' : 'تقييم الموظف', data: matched.map(m => m.selfAvg), backgroundColor: '#0ea5e9', borderRadius: 6, maxBarThickness: 28 },
+              { label: lang === 'en' ? 'Lead Eval' : 'تقييمك (Lead)', data: matched.map(m => m.leadAvg), backgroundColor: '#0f2137', borderRadius: 6, maxBarThickness: 28 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 20 } },
+            plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f2137', padding: 10, cornerRadius: 8 } },
+            scales: {
+              y: { beginAtZero: true, max: 5, ticks: { stepSize: 1, color: '#94a3b8', font: { size: 11, family: 'Inter' } }, grid: { color: '#f1f5f9' }, border: { display: false } },
+              x: { ticks: { color: '#1e293b', font: { size: 12, weight: '700', family: '"Noto Sans Arabic", Inter, sans-serif' } }, grid: { display: false }, border: { display: false } }
+            }
+          },
+          plugins: [groupedBarValuePlugin]
+        });
+      } else {
+        gapCard.classList.add('hidden');
+      }
+
       renderTableOnly();
     }
 
@@ -1802,7 +1987,13 @@
 
     function renderTableOnly() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = allResponses.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+      const filtered = allResponses.filter(r => {
+        if (q && !JSON.stringify(r).toLowerCase().includes(q)) return false;
+        if (tableStatusFilter === 'ready') return r.confidenceScore >= 4;
+        if (tableStatusFilter === 'developing') return r.confidenceScore === 3;
+        if (tableStatusFilter === 'coaching') return r.confidenceScore > 0 && r.confidenceScore <= 2;
+        return true;
+      });
       const tbody = document.getElementById('responsesTableBody');
       const empty = document.getElementById('emptyState');
       if (filtered.length === 0) {
@@ -1821,36 +2012,98 @@
         }).join('');
 
         return `
-        <tr data-row-idx="${idx}" class="resp-row cursor-pointer ${idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'} hover:bg-teal-50/40 transition align-middle">
+        <tr data-row-idx="${idx}" class="resp-row ${idx % 2 === 1 ? 'bg-slate-50/50' : 'bg-white/60'} hover:bg-teal-50/50 transition align-middle">
           <td class="py-3.5 px-3.5 font-extrabold text-[#0f2137] whitespace-nowrap text-right">${esc(r.name)}</td>
-          <td class="py-3.5 px-2.5 text-center">
-            <div class="inline-flex items-center gap-1.5">
-              ${scoreBadge(r.mindsetScore, 'teal')}
-              ${scoreBadge(r.confidenceScore, 'amber')}
-            </div>
-          </td>
+          <td class="py-3.5 px-3 text-center">${scoreBadge(r.mindsetScore, 'teal')}</td>
+          <td class="py-3.5 px-3 text-center">${scoreBadge(r.confidenceScore, 'amber')}</td>
           <td class="py-3.5 px-3 text-right">
             <div class="flex flex-wrap gap-1">${skillChips}</div>
           </td>
           <td class="py-3.5 px-3 text-xs font-bold text-[#0f2137] text-right">
-            <span class="inline-block bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 break-words">${esc(shortBarLabel(devLabel(r.developArea)))}</span>
+            <span class="inline-block bg-white/80 border border-slate-200/90 rounded-lg px-2.5 py-1 break-words">${esc(shortBarLabel(devLabel(r.developArea)))}</span>
           </td>
-          <td class="py-3.5 px-3 text-center">
-            <button type="button" class="px-3 py-1.5 rounded-lg bg-[#0f2137] hover:bg-[#1a3556] text-white text-xs font-bold transition">${I18N[lang].btnViewDetails}</button>
+          <td class="py-3.5 px-3 text-center whitespace-nowrap no-print">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" data-act="view" data-row-idx="${idx}" class="px-2.5 py-1.5 rounded-lg bg-[#0f2137] hover:bg-[#1a3556] text-white text-xs font-bold transition">${I18N[lang].btnViewDetails}</button>
+              <button type="button" data-act="del" data-row-idx="${idx}" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 text-xs font-bold transition" title="Delete">🗑</button>
+            </div>
           </td>
         </tr>`;
       }).join('');
 
-      tbody.querySelectorAll('.resp-row').forEach(tr => {
-        tr.addEventListener('click', () => {
-          const item = filtered[Number(tr.dataset.rowIdx)];
+      tbody.querySelectorAll('button[data-act="view"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.dataset.rowIdx)];
           if (item) openDetailModal(item);
+        });
+      });
+      tbody.querySelectorAll('button[data-act="del"]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.dataset.rowIdx)];
+          if (item) promptDeleteResponse(item);
         });
       });
     }
 
 
+    let currentDetailItem = null;
+    let pendingDeleteItem = null;
+
+    function promptDeleteResponse(item) {
+      pendingDeleteItem = item;
+      document.getElementById('delMsgText').textContent = lang === 'en'
+        ? `Are you sure you want to delete "${item.name}"'s response? This removes it from the report and sends a delete request to Google Sheets.`
+        : `هل أنت متأكد إنك عايز تحذف تقييم «${item.name}»؟ هيتمسح من التقرير ويتبعت طلب حذف لـ Google Sheet.`;
+      const cm = document.getElementById('confirmDeleteModal');
+      cm.classList.remove('hidden'); cm.classList.add('flex');
+    }
+
+    document.getElementById('delCancelBtn').addEventListener('click', () => {
+      pendingDeleteItem = null;
+      const cm = document.getElementById('confirmDeleteModal');
+      cm.classList.add('hidden'); cm.classList.remove('flex');
+    });
+
+    document.getElementById('delConfirmBtn').addEventListener('click', async () => {
+      if (!pendingDeleteItem) return;
+      const target = pendingDeleteItem;
+      pendingDeleteItem = null;
+      const cm = document.getElementById('confirmDeleteModal');
+      cm.classList.add('hidden'); cm.classList.remove('flex');
+
+      // Remove immediately from active list & local backup
+      const matchFn = (x) => !(x.name === target.name && x.timestamp === target.timestamp);
+      allResponses = allResponses.filter(matchFn);
+      saveLocal(loadLocal().filter(matchFn));
+
+      // Close detail modal if open
+      const dm = document.getElementById('detailModal');
+      dm.classList.add('hidden'); dm.classList.remove('flex');
+
+      renderDashboard();
+      showToast(lang === 'en' ? 'Response deleted!' : 'تم حذف التقييم بنجاح ✓');
+
+      // Best-effort remote delete on Apps Script
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            type: 'delete_reflection',
+            timestamp: target.timestamp,
+            name: target.name
+          })
+        });
+      } catch (err) {}
+    });
+
+    document.getElementById('detDeleteBtn').addEventListener('click', () => {
+      if (currentDetailItem) promptDeleteResponse(currentDetailItem);
+    });
+
     function openDetailModal(r) {
+      currentDetailItem = r;
       document.getElementById('detName').textContent = r.name || '—';
       document.getElementById('detDate').textContent = r.timestamp ? r.timestamp.slice(0, 10) : '';
       document.getElementById('detSvc').textContent = `${r.mindsetScore}/5`;
