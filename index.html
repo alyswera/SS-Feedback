@@ -230,59 +230,87 @@
         <!-- Report Header -->
         <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <div class="text-xs font-bold text-teal-700 uppercase tracking-wider ltr" data-i18n="repTag">EXECUTIVE INSIGHTS REPORT</div>
+            <div class="text-xs font-bold text-teal-700 uppercase tracking-wider ltr" data-i18n="repTag">EXECUTIVE READINESS REPORT</div>
             <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0f2137] mt-1" data-i18n="repTitle">تحليل ردود واستعداد فريق Student Success</h1>
-            <p class="text-xs text-slate-500 mt-1" data-i18n="repSub">Sales Start with Service — ملخص شامل جاهز للمشاركة مع الإدارة</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="repSub">Sales Start with Service — ملخص منظّم جاهز للمشاركة مع الإدارة</p>
           </div>
-          <div id="reportDate" class="text-xs font-bold text-slate-500 ltr"></div>
-        </div>
-
-        <!-- KPI Scorecard -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-            <div class="text-xs font-bold text-slate-500" data-i18n="kpiTotal">إجمالي الردود</div>
-            <div id="kpiTotalVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0</div>
-          </div>
-          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
-            <div class="text-xs font-bold text-teal-700" data-i18n="kpiMindset">متوسط وضوح الميندسيت</div>
-            <div id="kpiMindsetVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0.0 / 5</div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-            <div class="text-xs font-bold text-amber-800" data-i18n="kpiConf">متوسط الثقة في يناير</div>
-            <div id="kpiConfVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0.0 / 5</div>
-          </div>
-          <div class="bg-[#0f2137] text-white rounded-2xl p-4">
-            <div class="text-xs font-bold text-teal-300" data-i18n="kpiPriority">أولوية التطوير الأولى</div>
-            <div id="kpiPriorityVal" class="text-sm sm:text-base font-extrabold mt-2 leading-snug">—</div>
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-[#0f2137]"><span data-i18n="kpiTotal">إجمالي الردود</span>: <span id="kpiTotalVal" class="ltr">0</span></span>
+            <span id="reportDate" class="text-xs font-bold text-slate-500 ltr"></span>
           </div>
         </div>
 
-        <!-- Executive Insights -->
+        <!-- SECTION 1: SERVICE READINESS -->
+        <div class="bg-teal-50/60 border border-teal-200 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-teal-700 uppercase ltr">SECTION 1 • SERVICE MINDSET</div>
+              <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="secServiceTitle">تقييم وجاهزية السيرفس (Service Readiness)</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white border border-teal-200 rounded-xl px-4 py-2 text-center">
+                <div class="text-[11px] font-bold text-teal-700" data-i18n="kpiMindset">متوسط الميندسيت</div>
+                <div id="kpiMindsetVal" class="text-xl font-extrabold text-[#0f2137] ltr">0.0 / 5</div>
+              </div>
+              <div class="bg-white border border-teal-200 rounded-xl px-4 py-2 text-center">
+                <div class="text-[11px] font-bold text-teal-700" data-i18n="kpiServiceReady">نسبة الفهم القوي (4–5)</div>
+                <div id="kpiServicePct" class="text-xl font-extrabold text-teal-700 ltr">0%</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white border border-teal-100 rounded-xl p-4">
+            <h3 class="text-xs font-bold text-slate-600 mb-2" data-i18n="chartServiceTitle">مهارات السيرفس المكتسبة (Trust • Consumption • Fixed Schedule • Discovery)</h3>
+            <div class="relative h-52">
+              <canvas id="serviceChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: SALES SKILLS & JANUARY READINESS -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-amber-800 uppercase ltr">SECTION 2 • SALES SKILLS &amp; READINESS</div>
+              <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="secSalesTitle">مهارات السيلز ومدى جاهزيتهم ليناير</h2>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white border border-amber-200 rounded-xl px-4 py-2 text-center">
+                <div class="text-[11px] font-bold text-amber-800" data-i18n="kpiConf">متوسط الثقة في يناير</div>
+                <div id="kpiConfVal" class="text-xl font-extrabold text-[#0f2137] ltr">0.0 / 5</div>
+              </div>
+              <div class="bg-[#0f2137] text-white rounded-xl px-4 py-2 text-center">
+                <div class="text-[11px] font-bold text-amber-300" data-i18n="kpiPriority">أولوية التطوير الأولى</div>
+                <div id="kpiPriorityVal" class="text-xs font-extrabold mt-0.5 max-w-[160px] truncate">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white border border-amber-100 rounded-xl p-4">
+              <h3 class="text-xs font-bold text-slate-600 mb-2" data-i18n="chartSalesTitle">مهارات السيلز المكتسبة (Value • Objections • Referrals • Follow-Up)</h3>
+              <div class="relative h-52">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+            <div class="bg-white border border-amber-100 rounded-xl p-4">
+              <h3 class="text-xs font-bold text-slate-600 mb-2" data-i18n="chartDevTitle">توزيع الجاهزية ليناير</h3>
+              <div class="relative h-52">
+                <canvas id="readinessChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: EXECUTIVE INSIGHTS -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
           <div class="flex items-center gap-2 mb-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
-            <h2 class="font-extrabold text-[#0f2137]" data-i18n="insightsTitle">أهم التحليلات والاستنتاجات (Insights)</h2>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0f2137]"></span>
+            <h2 class="font-extrabold text-[#0f2137]" data-i18n="insightsTitle">ملخص التحليلات والاستنتاجات (Executive Insights)</h2>
           </div>
           <div id="insightsList" class="grid md:grid-cols-2 gap-3 text-sm text-slate-700 leading-relaxed"></div>
         </div>
 
-        <!-- Charts -->
-        <div class="grid md:grid-cols-2 gap-5">
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-            <h3 class="font-bold text-sm text-[#0f2137] mb-3" data-i18n="chartSkillsTitle">أكتر المهارات اللي الفريق اكتسبها</h3>
-            <div class="relative h-64">
-              <canvas id="skillsChart"></canvas>
-            </div>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-            <h3 class="font-bold text-sm text-[#0f2137] mb-3" data-i18n="chartDevTitle">أهم نقاط التطوير المطلوبة في يناير</h3>
-            <div class="relative h-64">
-              <canvas id="devChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <!-- Table -->
+        <!-- SECTION 4: DETAILED TABLE -->
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
             <h2 class="font-extrabold text-[#0f2137]" data-i18n="tableTitle">جدول الردود التفصيلية</h2>
@@ -293,8 +321,8 @@
               <thead class="bg-[#0f2137] text-white text-xs">
                 <tr>
                   <th class="p-3 whitespace-nowrap" data-i18n="thName">الاسم</th>
-                  <th class="p-3 whitespace-nowrap" data-i18n="thMindset">الميندسيت</th>
-                  <th class="p-3 whitespace-nowrap" data-i18n="thConf">الثقة</th>
+                  <th class="p-3 whitespace-nowrap bg-teal-900/60" data-i18n="thMindset">السيرفس / الميندسيت</th>
+                  <th class="p-3 whitespace-nowrap bg-amber-900/50" data-i18n="thConf">جاهزية يناير</th>
                   <th class="p-3 min-w-[160px]" data-i18n="thSkills">أهم المهارات</th>
                   <th class="p-3 min-w-[150px]" data-i18n="thDevelop">نقطة التطوير</th>
                   <th class="p-3 min-w-[180px]" data-i18n="thWin">موقف نجاح</th>
@@ -338,8 +366,9 @@
     let confidenceVal = 0;
     let selectedSkills = new Set();
     let allResponses = [];
-    let skillsChartObj = null;
-    let devChartObj = null;
+    let serviceChartObj = null;
+    let salesChartObj = null;
+    let readinessChartObj = null;
 
     const SKILL_OPTIONS = [
       { id: 'trust', ar: 'بناء الثقة أولاً (Trust First)', en: 'Trust First' },
@@ -401,13 +430,18 @@
         repTag: 'EXECUTIVE INSIGHTS REPORT',
         repTitle: 'تحليل ردود واستعداد فريق Student Success',
         repSub: 'Sales Start with Service — ملخص شامل جاهز للمشاركة مع الإدارة',
+        secServiceTitle: 'تقييم وجاهزية السيرفس (Service Readiness)',
+        kpiServiceReady: 'نسبة الفهم القوي (4–5)',
+        chartServiceTitle: 'مهارات السيرفس المكتسبة (Trust • Consumption • Fixed Schedule • Discovery)',
+        secSalesTitle: 'مهارات السيلز ومدى جاهزيتهم ليناير',
+        chartSalesTitle: 'مهارات السيلز المكتسبة (Value • Objections • Referrals • Follow-Up)',
         kpiTotal: 'إجمالي الردود',
         kpiMindset: 'متوسط وضوح الميندسيت',
         kpiConf: 'متوسط الثقة في يناير',
         kpiPriority: 'أولوية التطوير الأولى',
         insightsTitle: 'أهم التحليلات والاستنتاجات (Insights)',
         chartSkillsTitle: 'أكتر المهارات اللي الفريق اكتسبها',
-        chartDevTitle: 'أهم نقاط التطوير المطلوبة في يناير',
+        chartDevTitle: 'توزيع الجاهزية ليناير',
         tableTitle: 'جدول الردود التفصيلية',
         searchPlaceholder: 'بحث بالاسم أو المحتوى...',
         thName: 'الاسم', thMindset: 'الميندسيت', thConf: 'الثقة',
@@ -462,13 +496,18 @@
         repTag: 'EXECUTIVE INSIGHTS REPORT',
         repTitle: 'Student Success Team — Readiness & Insights',
         repSub: 'Sales Start with Service — Executive summary ready to share with management',
+        secServiceTitle: 'Service Mindset & Readiness',
+        kpiServiceReady: 'Strong Clarity (4–5)',
+        chartServiceTitle: 'Service Skills Gained (Trust • Consumption • Fixed Schedule • Discovery)',
+        secSalesTitle: 'Sales Skills & January Readiness',
+        chartSalesTitle: 'Sales Skills Gained (Value • Objections • Referrals • Follow-Up)',
         kpiTotal: 'Total Responses',
         kpiMindset: 'Avg Mindset Clarity',
         kpiConf: 'Avg January Confidence',
         kpiPriority: '#1 Coaching Priority',
         insightsTitle: 'Executive Insights & Key Takeaways',
         chartSkillsTitle: 'Top Skills Gained Across the Team',
-        chartDevTitle: 'Development Priorities for January',
+        chartDevTitle: 'January Readiness Breakdown',
         tableTitle: 'Detailed Agent Responses',
         searchPlaceholder: 'Search by name or keyword...',
         thName: 'Agent Name', thMindset: 'Mindset', thConf: 'Confidence',
@@ -543,7 +582,7 @@
 
     function applyLanguage() {
       document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      // Keep layout direction fixed so elements never jump when switching language
       document.getElementById('langToggleBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
@@ -555,10 +594,7 @@
       });
       renderSkills();
       renderDevSelect();
-      document.querySelectorAll('table th').forEach(th => {
-        th.classList.toggle('text-left', lang === 'en');
-        th.classList.toggle('text-right', lang === 'ar');
-      });
+      // Keep table alignment anchored consistently
       if (!document.getElementById('resultsView').classList.contains('hidden')) {
         renderDashboard();
       }
@@ -680,66 +716,125 @@
       document.getElementById('resultsBtn').classList.remove('hidden');
     });
 
-    // Fetch Live Data from Google Sheets Apps Script
+    // Fetch Live Data from Google Sheets Apps Script (handles object arrays, wrapped objects, or 2D arrays)
     async function fetchResponses() {
       const badge = document.getElementById('dataSourceBadge');
       badge.textContent = lang === 'en' ? 'Syncing...' : 'جاري التحميل...';
       try {
-        const res = await fetch(SCRIPT_URL + '?action=get&t=' + Date.now(), { cache: 'no-store' });
-        const json = await res.json();
-        const rows = Array.isArray(json) ? json : (json.data || []);
-        allResponses = rows.map(normalizeRow);
-        badge.textContent = lang === 'en' ? 'Live • Google Sheet' : 'متصل • Google Sheet';
+        const res = await fetch(SCRIPT_URL + '?action=get&t=' + Date.now(), {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch (parseErr) { throw new Error('NON_JSON_RESPONSE'); }
+
+        let rawRows = [];
+        if (Array.isArray(json)) rawRows = json;
+        else if (Array.isArray(json.data)) rawRows = json.data;
+        else if (Array.isArray(json.rows)) rawRows = json.rows;
+        else if (Array.isArray(json.records)) rawRows = json.records;
+        else if (Array.isArray(json.values)) rawRows = json.values;
+
+        // If returned as 2D sheet array [[headers...], [row1...]]
+        if (rawRows.length > 0 && Array.isArray(rawRows[0])) {
+          const headers = rawRows[0].map(h => String(h || '').trim());
+          rawRows = rawRows.slice(1).map(arr => {
+            const obj = {};
+            headers.forEach((h, i) => { obj[h] = arr[i]; });
+            return obj;
+          });
+        }
+
+        allResponses = rawRows.map(normalizeRow).filter(r => r.name && r.name !== '—');
+        badge.textContent = lang === 'en'
+          ? `Live • Google Sheet (${allResponses.length})`
+          : `متصل • Google Sheet (${allResponses.length})`;
         badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200';
       } catch (err) {
         allResponses = loadLocal().map(normalizeRow);
-        badge.textContent = lang === 'en' ? 'Local Preview Mode' : 'وضع المعاينة المحلي';
+        badge.textContent = lang === 'en'
+          ? `Local Preview (${allResponses.length})`
+          : `معاينة محلية (${allResponses.length})`;
         badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
       }
       renderDashboard();
     }
 
+    function pickField(r, keys) {
+      for (const k of keys) {
+        if (r[k] !== undefined && r[k] !== null && String(r[k]).trim() !== '') return r[k];
+      }
+      return '';
+    }
+
     function normalizeRow(r) {
+      const skillsRaw = pickField(r, ['skills', 'Skills', 'Top Skills', 'Key Skills', 'skillsGained']);
       let skillsArr = [];
-      if (Array.isArray(r.skills)) skillsArr = r.skills;
-      else if (typeof r.skills === 'string' && r.skills.trim()) skillsArr = r.skills.split(',').map(s => s.trim()).filter(Boolean);
+      if (Array.isArray(skillsRaw)) skillsArr = skillsRaw;
+      else if (typeof skillsRaw === 'string' && skillsRaw.trim()) {
+        skillsArr = skillsRaw.split(/[,;،]+/).map(s => s.trim()).filter(Boolean);
+      }
       return {
-        timestamp: r.timestamp || '',
-        name: r.name || '—',
-        mindsetScore: Number(r.mindsetScore) || 0,
-        confidenceScore: Number(r.confidenceScore) || 0,
+        timestamp: String(pickField(r, ['timestamp', 'Timestamp', 'Date', 'date']) || ''),
+        name: String(pickField(r, ['name', 'Name', 'Agent Name', 'agent', 'اسمك']) || '—').trim(),
+        mindsetScore: Number(pickField(r, ['mindsetScore', 'Mindset Score', 'mindset', 'Mindset'])) || 0,
+        confidenceScore: Number(pickField(r, ['confidenceScore', 'Confidence Score', 'confidence', 'Confidence'])) || 0,
         skills: skillsArr,
-        developArea: r.developArea || '—',
-        proudWin: r.proudWin || '—',
-        nextGoal: r.nextGoal || '—',
-        supportNeeded: r.supportNeeded || '—',
-        openFeedback: r.openFeedback || ''
+        developArea: String(pickField(r, ['developArea', 'Development Area', 'Focus Area', 'areaToDevelop']) || '—'),
+        proudWin: String(pickField(r, ['proudWin', 'Proud Win', 'Win', 'win']) || '—'),
+        nextGoal: String(pickField(r, ['nextGoal', 'January Goal', 'Goal', 'goal']) || '—'),
+        supportNeeded: String(pickField(r, ['supportNeeded', 'Support Needed', 'Support', 'support']) || '—'),
+        openFeedback: String(pickField(r, ['openFeedback', 'Feedback', 'feedback']) || '')
       };
     }
 
     document.getElementById('refreshDataBtn').addEventListener('click', fetchResponses);
     document.getElementById('searchInput').addEventListener('input', renderTableOnly);
 
+    const SERVICE_SKILL_IDS = ['trust', 'consumption', 'schedule', 'listening'];
+    const SALES_SKILL_IDS = ['value', 'objections', 'referral', 'followup'];
+
+    function matchSkillId(raw) {
+      const s = String(raw || '').toLowerCase();
+      const found = SKILL_OPTIONS.find(o => o.id === raw || o.en.toLowerCase() === s || o.ar === raw || s.includes(o.id) || s.includes(o.en.toLowerCase()));
+      return found ? found.id : null;
+    }
+
     function computeStats(rows) {
       const n = rows.length;
       const avgMindset = n ? (rows.reduce((a, r) => a + r.mindsetScore, 0) / n) : 0;
       const avgConf = n ? (rows.reduce((a, r) => a + r.confidenceScore, 0) / n) : 0;
-      const skillCounts = {};
+      const serviceStrong = n ? Math.round((rows.filter(r => r.mindsetScore >= 4).length / n) * 100) : 0;
+
+      const serviceCounts = {};
+      SERVICE_SKILL_IDS.forEach(id => { serviceCounts[skillLabel(id)] = 0; });
+      const salesCounts = {};
+      SALES_SKILL_IDS.forEach(id => { salesCounts[skillLabel(id)] = 0; });
       const devCounts = {};
+      let readyCnt = 0, developingCnt = 0, needsCoachCnt = 0;
+
       rows.forEach(r => {
+        if (r.confidenceScore >= 4) readyCnt++;
+        else if (r.confidenceScore === 3) developingCnt++;
+        else if (r.confidenceScore > 0) needsCoachCnt++;
+
         r.skills.forEach(s => {
-          const k = skillLabel(s);
-          skillCounts[k] = (skillCounts[k] || 0) + 1;
+          const id = matchSkillId(s);
+          if (id && SERVICE_SKILL_IDS.includes(id)) serviceCounts[skillLabel(id)]++;
+          if (id && SALES_SKILL_IDS.includes(id)) salesCounts[skillLabel(id)]++;
         });
         if (r.developArea && r.developArea !== '—') {
           const d = devLabel(r.developArea);
           devCounts[d] = (devCounts[d] || 0) + 1;
         }
       });
-      const topSkill = Object.entries(skillCounts).sort((a, b) => b[1] - a[1])[0];
+
+      const allCombined = { ...serviceCounts, ...salesCounts };
+      const topSkill = Object.entries(allCombined).sort((a, b) => b[1] - a[1])[0];
       const topDev = Object.entries(devCounts).sort((a, b) => b[1] - a[1])[0];
-      const lowConf = rows.filter(r => r.confidenceScore > 0 && r.confidenceScore <= 3).length;
-      return { n, avgMindset, avgConf, skillCounts, devCounts, topSkill, topDev, lowConf };
+      return { n, avgMindset, avgConf, serviceStrong, serviceCounts, salesCounts, devCounts, topSkill, topDev, readyCnt, developingCnt, needsCoachCnt };
     }
 
     function renderDashboard() {
@@ -747,61 +842,54 @@
       const stats = computeStats(allResponses);
       document.getElementById('kpiTotalVal').textContent = String(stats.n);
       document.getElementById('kpiMindsetVal').textContent = `${stats.avgMindset.toFixed(1)} / 5`;
+      document.getElementById('kpiServicePct').textContent = `${stats.serviceStrong}%`;
       document.getElementById('kpiConfVal').textContent = `${stats.avgConf.toFixed(1)} / 5`;
       document.getElementById('kpiPriorityVal').textContent = stats.topDev ? stats.topDev[0] : '—';
 
-      // Auto-generated executive insights
       const insightsBox = document.getElementById('insightsList');
       if (stats.n === 0) {
         insightsBox.innerHTML = `<div class="col-span-2 text-slate-500">${I18N[lang].noData}</div>`;
       } else {
-        const readinessEn = stats.avgConf >= 4.2 ? 'Strong overall readiness for January.' : stats.avgConf >= 3.3 ? 'Solid foundation with targeted coaching recommended.' : 'Focused hands-on coaching is recommended before scaling.';
-        const readinessAr = stats.avgConf >= 4.2 ? 'جاهزية الفريق عالية لدخول يناير بثقة.' : stats.avgConf >= 3.3 ? 'الأساس جيد ومستقر مع احتياج لتدريب مركّز على نقاط محددة.' : 'يُنصح بتكثيف التدريب العملي الفردي قبل التوسع.';
         const gap = stats.avgMindset - stats.avgConf;
-        const gapLine = lang === 'en'
-          ? (gap >= 0.4 ? `Mindset clarity (${stats.avgMindset.toFixed(1)}) is ahead of execution confidence (${stats.avgConf.toFixed(1)}) — practice and role-play will close this gap.` : `Mindset clarity (${stats.avgMindset.toFixed(1)}) and January confidence (${stats.avgConf.toFixed(1)}) are well aligned.`)
-          : (gap >= 0.4 ? `وضوح الميندسيت (${stats.avgMindset.toFixed(1)}) أعلى من ثقة التطبيق (${stats.avgConf.toFixed(1)}) — الـ Role-Play والتطبيق العملي هما اللي هيقفلوا الفجوة.` : `وضوح الميندسيت (${stats.avgMindset.toFixed(1)}) متوازن مع ثقة التطبيق في يناير (${stats.avgConf.toFixed(1)}).`);
+        const gapTxt = lang === 'en'
+          ? (gap >= 0.4 ? `Service mindset (${stats.avgMindset.toFixed(1)}) is ahead of sales confidence (${stats.avgConf.toFixed(1)}) — focused role-play will close this gap.` : `Service mindset (${stats.avgMindset.toFixed(1)}) and January confidence (${stats.avgConf.toFixed(1)}) are aligned.`)
+          : (gap >= 0.4 ? `وضوح السيرفس (${stats.avgMindset.toFixed(1)}) أعلى من ثقة التطبيق (${stats.avgConf.toFixed(1)}) — الـ Role-Play هيقفل الفجوة دي.` : `وضوح السيرفس (${stats.avgMindset.toFixed(1)}) متوازن مع ثقة يناير (${stats.avgConf.toFixed(1)}).`);
         const items = lang === 'en' ? [
-          `<strong>Readiness Pulse:</strong> ${readinessEn}`,
-          `<strong>Mindset vs. Confidence:</strong> ${gapLine}`,
-          `<strong>Strongest Takeaway:</strong> ${stats.topSkill ? `${stats.topSkill[0]} (${stats.topSkill[1]} agents)` : '—'} resonated most across the team.`,
-          `<strong>#1 Coaching Focus:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} agents)` : '—'} — ${stats.lowConf} agent(s) rated confidence 3 or below.`
+          `<strong>Service Foundation:</strong> ${stats.serviceStrong}% of respondents rated Service Mindset clarity at 4–5/5.`,
+          `<strong>January Readiness:</strong> ${stats.readyCnt} Ready (4–5), ${stats.developingCnt} Developing (3), ${stats.needsCoachCnt} Needs Coaching (1–2).`,
+          `<strong>Mindset vs. Execution:</strong> ${gapTxt}`,
+          `<strong>#1 Coaching Focus:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} agent(s))` : '—'}.`
         ] : [
-          `<strong>نبض الجاهزية:</strong> ${readinessAr}`,
-          `<strong>الميندسيت مقابل التطبيق:</strong> ${gapLine}`,
-          `<strong>أقوى مهارة وصلت للفريق:</strong> ${stats.topSkill ? `${stats.topSkill[0]} (${stats.topSkill[1]} موظف)` : '—'}.`,
-          `<strong>أولوية التدريب القادمة:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} موظف)` : '—'} — عدد اللي تقييم ثقتهم 3 أو أقل: ${stats.lowConf}.`
+          `<strong>أساس السيرفس:</strong> ${stats.serviceStrong}% من الفريق قيّموا وضوح ميندسيت السيرفس بـ 4–5 من 5.`,
+          `<strong>جاهزية يناير:</strong> ${stats.readyCnt} جاهز (4–5)، ${stats.developingCnt} في التطوير (3)، ${stats.needsCoachCnt} يحتاج متابعة مركّزة (1–2).`,
+          `<strong>السيرفس مقابل التنفيذ:</strong> ${gapTxt}`,
+          `<strong>أولوية التدريب الأولى:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} موظف)` : '—'}.`
         ];
         insightsBox.innerHTML = items.map(txt => `<div class="bg-white rounded-xl p-3.5 border border-slate-200">${txt}</div>`).join('');
       }
 
-      // Charts
-      const skLabels = Object.keys(stats.skillCounts);
-      const skValues = Object.values(stats.skillCounts);
-      if (skillsChartObj) skillsChartObj.destroy();
-      skillsChartObj = new Chart(document.getElementById('skillsChart'), {
+      if (serviceChartObj) serviceChartObj.destroy();
+      serviceChartObj = new Chart(document.getElementById('serviceChart'), {
         type: 'bar',
-        data: { labels: skLabels, datasets: [{ data: skValues, backgroundColor: '#0d9488', borderRadius: 8 }] },
-        options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
-        }
+        data: { labels: Object.keys(stats.serviceCounts), datasets: [{ data: Object.values(stats.serviceCounts), backgroundColor: '#0d9488', borderRadius: 8 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } } }
       });
 
-      const dvLabels = Object.keys(stats.devCounts);
-      const dvValues = Object.values(stats.devCounts);
-      if (devChartObj) devChartObj.destroy();
-      devChartObj = new Chart(document.getElementById('devChart'), {
+      if (salesChartObj) salesChartObj.destroy();
+      salesChartObj = new Chart(document.getElementById('salesChart'), {
+        type: 'bar',
+        data: { labels: Object.keys(stats.salesCounts), datasets: [{ data: Object.values(stats.salesCounts), backgroundColor: '#d97706', borderRadius: 8 }] },
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+
+      if (readinessChartObj) readinessChartObj.destroy();
+      readinessChartObj = new Chart(document.getElementById('readinessChart'), {
         type: 'doughnut',
         data: {
-          labels: dvLabels,
-          datasets: [{ data: dvValues, backgroundColor: ['#0f2137', '#0d9488', '#d97706', '#3b82f6', '#64748b', '#14b8a6'] }]
+          labels: lang === 'en' ? ['Ready (4–5)', 'Developing (3)', 'Needs Coaching (1–2)'] : ['جاهز (4–5)', 'في التطوير (3)', 'يحتاج متابعة (1–2)'],
+          datasets: [{ data: [stats.readyCnt, stats.developingCnt, stats.needsCoachCnt], backgroundColor: ['#0d9488', '#d97706', '#e11d48'] }]
         },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } } }
       });
 
       renderTableOnly();
