@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Team Reflection &amp; Readiness Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+    :root {
+      --navy: #0f2137;
+      --navy-mid: #1a3556;
+      --teal: #0d9488;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      min-height: 100vh;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+    }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'Inter', sans-serif; }
+    .hero-bg {
+      background: radial-gradient(circle at 15% 20%, rgba(13,148,136,0.28), transparent 44%),
+                  radial-gradient(circle at 85% 80%, rgba(217,119,6,0.22), transparent 42%),
+                  linear-gradient(135deg, #0b1829 0%, #142b47 60%, #0f2137 100%);
+    }
+    .chip-btn.selected {
+      background: #0f2137;
+      color: #ffffff;
+      border-color: #0f2137;
+    }
+    .scale-btn.selected {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+      transform: scale(1.06);
+    }
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f2137; color: #fff;
+      padding: 10px 22px; border-radius: 999px;
+      font-size: 0.9rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 80;
+      box-shadow: 0 12px 28px rgba(15,33,55,0.28);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#0f2137] text-teal-400 flex items-center justify-center font-extrabold text-sm shrink-0 ltr">SS</div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm sm:text-base text-[#0f2137] truncate" data-i18n="brandTitle">Sales Start with Service</div>
+          <div class="text-xs text-teal-700 font-semibold truncate" data-i18n="brandSub">بوابة التقييم الذاتي والاستعداد</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle -->
+        <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#0f2137] text-xs font-extrabold transition ltr">
+          EN
+        </button>
+        <!-- Form Button (visible when in Results) -->
+        <button id="backToFormBtn" type="button" class="hidden px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition" data-i18n="btnForm">
+          الفورم
+        </button>
+        <!-- Results Button -->
+        <button id="resultsBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#0f2137] hover:bg-[#1a3556] text-white text-xs font-bold transition flex items-center gap-1.5">
+          <span>🔒</span>
+          <span data-i18n="btnResults">Results</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-7">
+
+    <!-- FORM VIEW -->
+    <section id="formView">
+      <div class="hero-bg text-white rounded-3xl p-6 sm:p-9 shadow-lg mb-6">
+        <span class="inline-block text-xs font-bold px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 ltr" data-i18n="heroBadge">
+          TRANSITION CHECK-IN • DEC 2026 → JAN 2027
+        </span>
+        <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="heroTitle">رحلتك الفترة اللي فاتت واستعدادك للفترة الجاية</h1>
+        <p class="mt-2.5 text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="heroDesc">
+          خد دقيقتين وشارك رأيك بصراحة: إيه اللي فرق معاك، إيه اللي حابب تطوّره أكتر، وإزاي أقدر أساعدك تبدأ يناير بقوة.
+        </p>
+      </div>
+
+      <form id="reflectionForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-7">
+        <!-- Name -->
+        <div>
+          <label for="agentName" class="block font-bold text-[#0f2137] mb-2">
+            <span data-i18n="qName">اسمك</span> <span class="text-rose-500">*</span>
+          </label>
+          <input id="agentName" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm" data-i18n-placeholder="qNamePlaceholder" placeholder="اكتب اسمك هنا..." />
+        </div>
+
+        <!-- Part 1 Divider -->
+        <div class="border-t border-slate-200 pt-6">
+          <div class="text-xs font-bold text-teal-700 uppercase tracking-wider mb-1 ltr" data-i18n="part1Tag">PART 1 • LOOKING BACK</div>
+          <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="part1Title">تقييمك للفترة اللي فاتت</h2>
+        </div>
+
+        <!-- Mindset Score -->
+        <div>
+          <label class="block font-bold text-[#0f2137] mb-1">
+            <span data-i18n="qMindset">قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟</span> <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-xs text-slate-500 mb-3" data-i18n="scaleMindsetHint">1 = لسه مش واضح كفاية  •  5 = واضح تماماً وبطبّقه بثقة</p>
+          <div class="flex gap-2 sm:gap-3" id="mindsetScale"></div>
+        </div>
+
+        <!-- Skills Gained (Multi-select) -->
+        <div>
+          <label class="block font-bold text-[#0f2137] mb-1">
+            <span data-i18n="qSkills">إيه أكتر حاجات اتعلمتها وفرقت معاك فعلاً في شغلك؟ (اختار كل اللي ينطبق)</span> <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-xs text-slate-500 mb-3" data-i18n="skillsHint">اختار مهارة واحدة أو أكتر</p>
+          <div class="flex flex-wrap gap-2" id="skillsChips"></div>
+        </div>
+
+        <!-- Proud Win -->
+        <div>
+          <label for="proudWin" class="block font-bold text-[#0f2137] mb-2">
+            <span data-i18n="qWin">احكي موقف واحد طبّقت فيه اللي اتعلمته وحسّيت إنه نجح أو فرّق مع ولي الأمر</span> <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="proudWin" rows="3" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qWinPlaceholder" placeholder="مثلاً: مكالمة قدرت أهدّي فيها ولي أمر أو أثبّت جدول مريح..."></textarea>
+        </div>
+
+        <!-- Part 2 Divider -->
+        <div class="border-t border-slate-200 pt-6">
+          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1 ltr" data-i18n="part2Tag">PART 2 • LOOKING AHEAD</div>
+          <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="part2Title">استعدادك للفترة الجاية (يناير)</h2>
+        </div>
+
+        <!-- Confidence Score -->
+        <div>
+          <label class="block font-bold text-[#0f2137] mb-1">
+            <span data-i18n="qConfidence">قد إيه واثق وجاهز تطبّق المهارات دي باستمرار في يناير؟</span> <span class="text-rose-500">*</span>
+          </label>
+          <p class="text-xs text-slate-500 mb-3" data-i18n="scaleConfHint">1 = محتاج دعم كبير  •  5 = جاهز وواثق جداً</p>
+          <div class="flex gap-2 sm:gap-3" id="confidenceScale"></div>
+        </div>
+
+        <!-- Biggest Area to Develop -->
+        <div>
+          <label for="developArea" class="block font-bold text-[#0f2137] mb-2">
+            <span data-i18n="qDevelop">إيه أكتر نقطة حاسس إنك محتاج تركز عليها وتطوّرها أكتر الفترة الجاية؟</span> <span class="text-rose-500">*</span>
+          </label>
+          <select id="developArea" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm"></select>
+        </div>
+
+        <!-- Practical Goal -->
+        <div>
+          <label for="nextGoal" class="block font-bold text-[#0f2137] mb-2">
+            <span data-i18n="qGoal">إيه عادة أو هدف عملي واحد ناوي تثبّته في شغلك أول ما نبدأ يناير؟</span> <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="nextGoal" rows="2" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qGoalPlaceholder" placeholder="اكتب خطوة واضحة ومحددة..."></textarea>
+        </div>
+
+        <!-- Support Needed -->
+        <div>
+          <label for="supportNeeded" class="block font-bold text-[#0f2137] mb-2">
+            <span data-i18n="qSupport">إيه نوع الدعم أو التدريب اللي لو أخدته دلوقتي هيفرق معاك جداً؟</span> <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="supportNeeded" rows="2" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qSupportPlaceholder" placeholder="مثال: Role-play للاعتراضات، أمثلة لمكالمات ناجحة، مراجعة خطة..."></textarea>
+        </div>
+
+        <!-- Optional Feedback -->
+        <div>
+          <label for="openFeedback" class="block font-bold text-[#0f2137] mb-2" data-i18n="qFeedback">
+            أي ملاحظة أو اقتراح إضافي لتحسين الشرح أو المتابعة؟ (اختياري)
+          </label>
+          <textarea id="openFeedback" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qFeedbackPlaceholder" placeholder="مساحتك المفتوحة..."></textarea>
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div id="formError" class="text-sm font-bold text-rose-600 hidden"></div>
+          <button id="submitBtn" type="submit" class="w-full sm:w-auto bg-[#0f2137] hover:bg-[#1a3556] text-white font-extrabold px-10 py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+            <span data-i18n="btnSubmit">إرسال التقييم</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Success Card -->
+      <div id="successCard" class="hidden bg-white rounded-3xl p-10 text-center shadow-sm border border-teal-200">
+        <div class="w-16 h-16 mx-auto rounded-full bg-teal-50 text-teal-600 flex items-center justify-center text-3xl">✓</div>
+        <h2 class="mt-4 text-2xl font-extrabold text-[#0f2137]" data-i18n="successTitle">شكراً ليك — تم استلام ردك بنجاح!</h2>
+        <p class="mt-2 text-slate-600 text-sm max-w-md mx-auto" data-i18n="successDesc">صراحتك وملاحظاتك هي اللي بتساعدنا نطوّر شغلنا وندخل يناير كلنا جاهزين.</p>
+        <button id="newResponseBtn" type="button" class="mt-6 px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition" data-i18n="btnAnother">إرسال رد جديد</button>
+      </div>
+    </section>
+
+    <!-- RESULTS / EXECUTIVE DASHBOARD VIEW -->
+    <section id="resultsView" class="hidden space-y-5">
+      <!-- Action Toolbar -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span id="dataSourceBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Live Sheet</span>
+          <button id="refreshDataBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-i18n="btnRefresh">تحديث البيانات</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportCsvBtn" type="button" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition" data-i18n="btnCsv">تحميل CSV</button>
+          <button id="downloadPngBtn" type="button" class="text-xs font-bold px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition shadow" data-i18n="btnPng">تحميل صورة التقرير (PNG)</button>
+        </div>
+      </div>
+
+      <!-- Capturable Report Area -->
+      <div id="reportCaptureArea" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+        <!-- Report Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <div class="text-xs font-bold text-teal-700 uppercase tracking-wider ltr" data-i18n="repTag">EXECUTIVE INSIGHTS REPORT</div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0f2137] mt-1" data-i18n="repTitle">تحليل ردود واستعداد فريق Student Success</h1>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="repSub">Sales Start with Service — ملخص شامل جاهز للمشاركة مع الإدارة</p>
+          </div>
+          <div id="reportDate" class="text-xs font-bold text-slate-500 ltr"></div>
+        </div>
+
+        <!-- KPI Scorecard -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-slate-500" data-i18n="kpiTotal">إجمالي الردود</div>
+            <div id="kpiTotalVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0</div>
+          </div>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-teal-700" data-i18n="kpiMindset">متوسط وضوح الميندسيت</div>
+            <div id="kpiMindsetVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0.0 / 5</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-amber-800" data-i18n="kpiConf">متوسط الثقة في يناير</div>
+            <div id="kpiConfVal" class="text-3xl font-extrabold text-[#0f2137] mt-1 ltr">0.0 / 5</div>
+          </div>
+          <div class="bg-[#0f2137] text-white rounded-2xl p-4">
+            <div class="text-xs font-bold text-teal-300" data-i18n="kpiPriority">أولوية التطوير الأولى</div>
+            <div id="kpiPriorityVal" class="text-sm sm:text-base font-extrabold mt-2 leading-snug">—</div>
+          </div>
+        </div>
+
+        <!-- Executive Insights -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+            <h2 class="font-extrabold text-[#0f2137]" data-i18n="insightsTitle">أهم التحليلات والاستنتاجات (Insights)</h2>
+          </div>
+          <div id="insightsList" class="grid md:grid-cols-2 gap-3 text-sm text-slate-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h3 class="font-bold text-sm text-[#0f2137] mb-3" data-i18n="chartSkillsTitle">أكتر المهارات اللي الفريق اكتسبها</h3>
+            <div class="relative h-64">
+              <canvas id="skillsChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+            <h3 class="font-bold text-sm text-[#0f2137] mb-3" data-i18n="chartDevTitle">أهم نقاط التطوير المطلوبة في يناير</h3>
+            <div class="relative h-64">
+              <canvas id="devChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <h2 class="font-extrabold text-[#0f2137]" data-i18n="tableTitle">جدول الردود التفصيلية</h2>
+            <input id="searchInput" type="text" class="no-print px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-teal-500 w-56" data-i18n-placeholder="searchPlaceholder" placeholder="بحث بالاسم أو المحتوى..." />
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead class="bg-[#0f2137] text-white text-xs">
+                <tr>
+                  <th class="p-3 whitespace-nowrap" data-i18n="thName">الاسم</th>
+                  <th class="p-3 whitespace-nowrap" data-i18n="thMindset">الميندسيت</th>
+                  <th class="p-3 whitespace-nowrap" data-i18n="thConf">الثقة</th>
+                  <th class="p-3 min-w-[160px]" data-i18n="thSkills">أهم المهارات</th>
+                  <th class="p-3 min-w-[150px]" data-i18n="thDevelop">نقطة التطوير</th>
+                  <th class="p-3 min-w-[180px]" data-i18n="thWin">موقف نجاح</th>
+                  <th class="p-3 min-w-[170px]" data-i18n="thGoal">هدف يناير</th>
+                  <th class="p-3 min-w-[170px]" data-i18n="thSupport">الدعم المطلوب</th>
+                </tr>
+              </thead>
+              <tbody id="responsesTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+          <div id="emptyState" class="hidden text-center py-8 text-sm text-slate-500" data-i18n="noData">لا توجد ردود مسجّلة حتى الآن.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Password Modal -->
+  <div id="pwModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl">
+      <div class="w-11 h-11 rounded-2xl bg-[#0f2137] text-teal-400 flex items-center justify-center text-xl mb-4">🔒</div>
+      <h2 class="text-xl font-extrabold text-[#0f2137]" data-i18n="pwTitle">الدخول لصفحة النتائج</h2>
+      <p class="text-xs text-slate-500 mt-1" data-i18n="pwDesc">الصفحة دي خاصة بالإدارة والـ Team Lead فقط.</p>
+      <input id="pwInput" type="password" class="mt-4 w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 outline-none text-sm ltr" placeholder="Password" />
+      <div id="pwError" class="text-xs font-bold text-rose-600 mt-2 hidden" data-i18n="pwWrong">كلمة المرور غير صحيحة</div>
+      <div class="flex gap-2 mt-5">
+        <button id="pwConfirmBtn" type="button" class="flex-1 bg-[#0f2137] hover:bg-[#1a3556] text-white font-bold py-2.5 rounded-xl text-sm transition" data-i18n="btnUnlock">دخول</button>
+        <button id="pwCancelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition" data-i18n="btnCancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">تم</div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyWh-TqeLLFWtMwNQG3JMQIoNKejRsn9bLRaxHWRJDP1fXRuPXTWRfg8R8RAkB30ItbvQ/exec';
+    const RESULTS_PW = '51talk';
+    const STORAGE_KEY = 'ss_reflection_backup_v1';
+
+    let lang = 'ar';
+    let mindsetVal = 0;
+    let confidenceVal = 0;
+    let selectedSkills = new Set();
+    let allResponses = [];
+    let skillsChartObj = null;
+    let devChartObj = null;
+
+    const SKILL_OPTIONS = [
+      { id: 'trust', ar: 'بناء الثقة أولاً (Trust First)', en: 'Trust First' },
+      { id: 'consumption', ar: 'استهلاك الحصص (Class Consumption)', en: 'Class Consumption' },
+      { id: 'schedule', ar: 'الجدول الثابت (Fixed Schedule)', en: 'Fixed Schedule' },
+      { id: 'listening', ar: 'الاستماع والأسئلة (Discovery)', en: 'Active Listening & Discovery' },
+      { id: 'value', ar: 'عرض القيمة والأثر (Value Framing)', en: 'Value Framing' },
+      { id: 'objections', ar: 'التعامل مع الاعتراضات (Objections)', en: 'Handling Objections' },
+      { id: 'referral', ar: 'طلب الـ Referral باحترافية', en: 'Professional Referrals' },
+      { id: 'followup', ar: 'المتابعة ووضوح الخطوة الجاية', en: 'Clean Follow-Up' }
+    ];
+
+    const DEV_OPTIONS = [
+      { id: 'schedule', ar: 'تثبيت الجدول الثابت (Fixed Schedule)', en: 'Fixed Schedule Setting' },
+      { id: 'consumption', ar: 'استعادة انتظام الحصص (Consumption Recovery)', en: 'Class Consumption Recovery' },
+      { id: 'objections', ar: 'التعامل الهادئ مع الاعتراضات (Objections)', en: 'Handling Objections Calmly' },
+      { id: 'referral', ar: 'توقيت وطريقة طلب الـ Referral', en: 'Asking for Referrals' },
+      { id: 'discovery', ar: 'طرح الأسئلة المفتوحة والاستماع', en: 'Discovery & Active Listening' },
+      { id: 'followup', ar: 'قفل المكالمة والمتابعة المنظمة', en: 'Clean Follow-Up & Next Step' }
+    ];
+
+    const I18N = {
+      ar: {
+        brandTitle: 'Sales Start with Service',
+        brandSub: 'بوابة التقييم الذاتي والاستعداد',
+        btnForm: 'الفورم',
+        btnResults: 'Results',
+        heroBadge: 'TRANSITION CHECK-IN • DEC 2026 → JAN 2027',
+        heroTitle: 'رحلتك الفترة اللي فاتت واستعدادك للفترة الجاية',
+        heroDesc: 'خد دقيقتين وشارك رأيك بصراحة: إيه اللي فرق معاك، إيه اللي حابب تطوّره أكتر، وإزاي أقدر أساعدك تبدأ يناير بقوة.',
+        qName: 'اسمك',
+        qNamePlaceholder: 'اكتب اسمك هنا...',
+        part1Tag: 'PART 1 • LOOKING BACK',
+        part1Title: 'تقييمك للفترة اللي فاتت',
+        qMindset: 'قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟',
+        scaleMindsetHint: '1 = لسه مش واضح كفاية  •  5 = واضح تماماً وبطبّقه بثقة',
+        qSkills: 'إيه أكتر حاجات اتعلمتها وفرقت معاك فعلاً في شغلك؟ (اختار كل اللي ينطبق)',
+        skillsHint: 'اختار مهارة واحدة أو أكتر',
+        qWin: 'احكي موقف واحد طبّقت فيه اللي اتعلمته وحسّيت إنه نجح أو فرّق مع ولي الأمر',
+        qWinPlaceholder: 'مثلاً: مكالمة قدرت أهدّي فيها ولي أمر أو أثبّت جدول مريح...',
+        part2Tag: 'PART 2 • LOOKING AHEAD',
+        part2Title: 'استعدادك للفترة الجاية (يناير)',
+        qConfidence: 'قد إيه واثق وجاهز تطبّق المهارات دي باستمرار في يناير؟',
+        scaleConfHint: '1 = محتاج دعم كبير  •  5 = جاهز وواثق جداً',
+        qDevelop: 'إيه أكتر نقطة حاسس إنك محتاج تركز عليها وتطوّرها أكتر الفترة الجاية؟',
+        qGoal: 'إيه عادة أو هدف عملي واحد ناوي تثبّته في شغلك أول ما نبدأ يناير؟',
+        qGoalPlaceholder: 'اكتب خطوة واضحة ومحددة...',
+        qSupport: 'إيه نوع الدعم أو التدريب اللي لو أخدته دلوقتي هيفرق معاك جداً؟',
+        qSupportPlaceholder: 'مثال: Role-play للاعتراضات، أمثلة لمكالمات ناجحة، مراجعة خطة...',
+        qFeedback: 'أي ملاحظة أو اقتراح إضافي لتحسين الشرح أو المتابعة؟ (اختياري)',
+        qFeedbackPlaceholder: 'مساحتك المفتوحة...',
+        btnSubmit: 'إرسال التقييم',
+        successTitle: 'شكراً ليك — تم استلام ردك بنجاح!',
+        successDesc: 'صراحتك وملاحظاتك هي اللي بتساعدنا نطوّر شغلنا وندخل يناير كلنا جاهزين.',
+        btnAnother: 'إرسال رد جديد',
+        btnRefresh: 'تحديث البيانات',
+        btnCsv: 'تحميل CSV',
+        btnPng: 'تحميل صورة التقرير (PNG)',
+        repTag: 'EXECUTIVE INSIGHTS REPORT',
+        repTitle: 'تحليل ردود واستعداد فريق Student Success',
+        repSub: 'Sales Start with Service — ملخص شامل جاهز للمشاركة مع الإدارة',
+        kpiTotal: 'إجمالي الردود',
+        kpiMindset: 'متوسط وضوح الميندسيت',
+        kpiConf: 'متوسط الثقة في يناير',
+        kpiPriority: 'أولوية التطوير الأولى',
+        insightsTitle: 'أهم التحليلات والاستنتاجات (Insights)',
+        chartSkillsTitle: 'أكتر المهارات اللي الفريق اكتسبها',
+        chartDevTitle: 'أهم نقاط التطوير المطلوبة في يناير',
+        tableTitle: 'جدول الردود التفصيلية',
+        searchPlaceholder: 'بحث بالاسم أو المحتوى...',
+        thName: 'الاسم', thMindset: 'الميندسيت', thConf: 'الثقة',
+        thSkills: 'أهم المهارات', thDevelop: 'نقطة التطوير',
+        thWin: 'موقف نجاح', thGoal: 'هدف يناير', thSupport: 'الدعم المطلوب',
+        noData: 'لا توجد ردود مسجّلة حتى الآن.',
+        pwTitle: 'الدخول لصفحة النتائج',
+        pwDesc: 'الصفحة دي خاصة بالإدارة والـ Team Lead فقط.',
+        pwWrong: 'كلمة المرور غير صحيحة',
+        btnUnlock: 'دخول',
+        btnCancel: 'إلغاء',
+        selectDefault: 'اختار نقطة واحدة...',
+        errRequired: 'من فضلك كمّل تقييم الميندسيت، الثقة، ومهارة واحدة على الأقل.',
+        saving: 'جاري الإرسال...'
+      },
+      en: {
+        brandTitle: 'Sales Start with Service',
+        brandSub: 'Agent Reflection & Readiness Portal',
+        btnForm: 'Form',
+        btnResults: 'Results',
+        heroBadge: 'TRANSITION CHECK-IN • DEC 2026 → JAN 2027',
+        heroTitle: 'Your Transition Journey & Readiness for January',
+        heroDesc: 'Take two minutes to reflect honestly: what clicked for you, what you want to strengthen next, and how we can best support you in January.',
+        qName: 'Your Name',
+        qNamePlaceholder: 'Enter your full name...',
+        part1Tag: 'PART 1 • LOOKING BACK',
+        part1Title: 'Reflecting on the Transition Period',
+        qMindset: 'How clearly do you understand and apply the "Sales Start with Service" mindset compared to Day 1?',
+        scaleMindsetHint: '1 = Still unclear  •  5 = Completely clear & confident',
+        qSkills: 'Which key skills made the biggest difference in your daily work? (Select all that apply)',
+        skillsHint: 'Choose one or more skills',
+        qWin: 'Share one real moment where you applied what you learned and felt it worked well with a parent',
+        qWinPlaceholder: 'e.g., A call where I handled a concern calmly or locked a steady schedule...',
+        part2Tag: 'PART 2 • LOOKING AHEAD',
+        part2Title: 'Readiness & Focus for January',
+        qConfidence: 'How confident are you in applying these skills consistently starting in January?',
+        scaleConfHint: '1 = Need strong support  •  5 = Very confident & ready',
+        qDevelop: 'Which single area do you want to focus on developing most next month?',
+        qGoal: 'What is one practical habit or goal you plan to lock in during January?',
+        qGoalPlaceholder: 'Write one clear, actionable step...',
+        qSupport: 'What type of coaching or support would help you most right now?',
+        qSupportPlaceholder: 'e.g., Objection role-play, sample winning calls, schedule review...',
+        qFeedback: 'Any additional feedback or suggestions for training or follow-up? (Optional)',
+        qFeedbackPlaceholder: 'Share openly...',
+        btnSubmit: 'Submit Reflection',
+        successTitle: 'Thank you — Your reflection has been submitted!',
+        successDesc: 'Your honest feedback helps us coach smarter and enter January aligned as one team.',
+        btnAnother: 'Submit Another Response',
+        btnRefresh: 'Refresh Data',
+        btnCsv: 'Download CSV',
+        btnPng: 'Download Report (PNG)',
+        repTag: 'EXECUTIVE INSIGHTS REPORT',
+        repTitle: 'Student Success Team — Readiness & Insights',
+        repSub: 'Sales Start with Service — Executive summary ready to share with management',
+        kpiTotal: 'Total Responses',
+        kpiMindset: 'Avg Mindset Clarity',
+        kpiConf: 'Avg January Confidence',
+        kpiPriority: '#1 Coaching Priority',
+        insightsTitle: 'Executive Insights & Key Takeaways',
+        chartSkillsTitle: 'Top Skills Gained Across the Team',
+        chartDevTitle: 'Development Priorities for January',
+        tableTitle: 'Detailed Agent Responses',
+        searchPlaceholder: 'Search by name or keyword...',
+        thName: 'Agent Name', thMindset: 'Mindset', thConf: 'Confidence',
+        thSkills: 'Key Skills Gained', thDevelop: 'Focus Area',
+        thWin: 'Proud Win', thGoal: 'January Goal', thSupport: 'Support Needed',
+        noData: 'No responses recorded yet.',
+        pwTitle: 'Results Dashboard Access',
+        pwDesc: 'Restricted to Management and Team Lead.',
+        pwWrong: 'Incorrect password',
+        btnUnlock: 'Unlock',
+        btnCancel: 'Cancel',
+        selectDefault: 'Select one focus area...',
+        errRequired: 'Please select Mindset score, Confidence score, and at least one skill.',
+        saving: 'Submitting...'
+      }
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function skillLabel(idOrText) {
+      const found = SKILL_OPTIONS.find(s => s.id === idOrText || s.en === idOrText || s.ar === idOrText);
+      return found ? (lang === 'en' ? found.en : found.ar) : idOrText;
+    }
+
+    function devLabel(idOrText) {
+      const found = DEV_OPTIONS.find(d => d.id === idOrText || d.en === idOrText || d.ar === idOrText);
+      return found ? (lang === 'en' ? found.en : found.ar) : idOrText;
+    }
+
+    function renderScale(containerId, currentVal, setter) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" data-val="${n}" class="scale-btn flex-1 py-3 rounded-xl border border-slate-300 font-extrabold text-base transition ${currentVal === n ? 'selected' : 'bg-slate-50 hover:bg-slate-100 text-slate-700'} ltr">${n}</button>
+      `).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setter(Number(btn.dataset.val));
+          renderScale(containerId, Number(btn.dataset.val), setter);
+        });
+      });
+    }
+
+    function renderSkills() {
+      const el = document.getElementById('skillsChips');
+      el.innerHTML = SKILL_OPTIONS.map(s => `
+        <button type="button" data-id="${s.id}" class="chip-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${selectedSkills.has(s.id) ? 'selected' : 'bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500'}">
+          ${lang === 'en' ? s.en : s.ar}
+        </button>
+      `).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (selectedSkills.has(id)) selectedSkills.delete(id);
+          else selectedSkills.add(id);
+          renderSkills();
+        });
+      });
+    }
+
+    function renderDevSelect() {
+      const sel = document.getElementById('developArea');
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">${I18N[lang].selectDefault}</option>` +
+        DEV_OPTIONS.map(d => `<option value="${d.id}">${lang === 'en' ? d.en : d.ar}</option>`).join('');
+      sel.value = prev;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+      renderSkills();
+      renderDevSelect();
+      document.querySelectorAll('table th').forEach(th => {
+        th.classList.toggle('text-left', lang === 'en');
+        th.classList.toggle('text-right', lang === 'ar');
+      });
+      if (!document.getElementById('resultsView').classList.contains('hidden')) {
+        renderDashboard();
+      }
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+    });
+
+    // Local fallback helpers
+    function loadLocal() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+    function saveLocal(arr) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    // Submit Handler
+    document.getElementById('reflectionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('formError');
+      errBox.classList.add('hidden');
+      if (!mindsetVal || !confidenceVal || selectedSkills.size === 0) {
+        errBox.textContent = I18N[lang].errRequired;
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        name: document.getElementById('agentName').value.trim(),
+        mindsetScore: mindsetVal,
+        confidenceScore: confidenceVal,
+        skills: Array.from(selectedSkills).map(id => {
+          const s = SKILL_OPTIONS.find(x => x.id === id);
+          return s ? s.en : id;
+        }),
+        developArea: (() => {
+          const id = document.getElementById('developArea').value;
+          const d = DEV_OPTIONS.find(x => x.id === id);
+          return d ? d.en : id;
+        })(),
+        proudWin: document.getElementById('proudWin').value.trim(),
+        nextGoal: document.getElementById('nextGoal').value.trim(),
+        supportNeeded: document.getElementById('supportNeeded').value.trim(),
+        openFeedback: document.getElementById('openFeedback').value.trim()
+      };
+
+      const btn = document.getElementById('submitBtn');
+      const oldTxt = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = I18N[lang].saving;
+
+      // Save locally too so preview/offline works seamlessly
+      const localArr = loadLocal();
+      localArr.push(payload);
+      saveLocal(localArr);
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        // Silently keep local copy if offline/sandboxed
+      }
+
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+      document.getElementById('reflectionForm').classList.add('hidden');
+      document.getElementById('successCard').classList.remove('hidden');
+      showToast(lang === 'en' ? 'Submitted successfully!' : 'تم إرسال التقييم بنجاح ✓');
+    });
+
+    document.getElementById('newResponseBtn').addEventListener('click', () => {
+      document.getElementById('reflectionForm').reset();
+      mindsetVal = 0; confidenceVal = 0; selectedSkills.clear();
+      renderScale('mindsetScale', 0, v => mindsetVal = v);
+      renderScale('confidenceScale', 0, v => confidenceVal = v);
+      renderSkills();
+      document.getElementById('successCard').classList.add('hidden');
+      document.getElementById('reflectionForm').classList.remove('hidden');
+    });
+
+    // Password Modal & View Switching
+    const pwModal = document.getElementById('pwModal');
+    document.getElementById('resultsBtn').addEventListener('click', () => {
+      document.getElementById('pwError').classList.add('hidden');
+      document.getElementById('pwInput').value = '';
+      pwModal.classList.remove('hidden');
+      pwModal.classList.add('flex');
+      setTimeout(() => document.getElementById('pwInput').focus(), 80);
+    });
+    document.getElementById('pwCancelBtn').addEventListener('click', () => {
+      pwModal.classList.add('hidden'); pwModal.classList.remove('flex');
+    });
+    function tryUnlock() {
+      if (document.getElementById('pwInput').value.trim() === RESULTS_PW) {
+        pwModal.classList.add('hidden'); pwModal.classList.remove('flex');
+        document.getElementById('formView').classList.add('hidden');
+        document.getElementById('resultsView').classList.remove('hidden');
+        document.getElementById('backToFormBtn').classList.remove('hidden');
+        document.getElementById('resultsBtn').classList.add('hidden');
+        fetchResponses();
+      } else {
+        document.getElementById('pwError').classList.remove('hidden');
+      }
+    }
+    document.getElementById('pwConfirmBtn').addEventListener('click', tryUnlock);
+    document.getElementById('pwInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+    document.getElementById('backToFormBtn').addEventListener('click', () => {
+      document.getElementById('resultsView').classList.add('hidden');
+      document.getElementById('formView').classList.remove('hidden');
+      document.getElementById('backToFormBtn').classList.add('hidden');
+      document.getElementById('resultsBtn').classList.remove('hidden');
+    });
+
+    // Fetch Live Data from Google Sheets Apps Script
+    async function fetchResponses() {
+      const badge = document.getElementById('dataSourceBadge');
+      badge.textContent = lang === 'en' ? 'Syncing...' : 'جاري التحميل...';
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=get&t=' + Date.now(), { cache: 'no-store' });
+        const json = await res.json();
+        const rows = Array.isArray(json) ? json : (json.data || []);
+        allResponses = rows.map(normalizeRow);
+        badge.textContent = lang === 'en' ? 'Live • Google Sheet' : 'متصل • Google Sheet';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200';
+      } catch (err) {
+        allResponses = loadLocal().map(normalizeRow);
+        badge.textContent = lang === 'en' ? 'Local Preview Mode' : 'وضع المعاينة المحلي';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+      }
+      renderDashboard();
+    }
+
+    function normalizeRow(r) {
+      let skillsArr = [];
+      if (Array.isArray(r.skills)) skillsArr = r.skills;
+      else if (typeof r.skills === 'string' && r.skills.trim()) skillsArr = r.skills.split(',').map(s => s.trim()).filter(Boolean);
+      return {
+        timestamp: r.timestamp || '',
+        name: r.name || '—',
+        mindsetScore: Number(r.mindsetScore) || 0,
+        confidenceScore: Number(r.confidenceScore) || 0,
+        skills: skillsArr,
+        developArea: r.developArea || '—',
+        proudWin: r.proudWin || '—',
+        nextGoal: r.nextGoal || '—',
+        supportNeeded: r.supportNeeded || '—',
+        openFeedback: r.openFeedback || ''
+      };
+    }
+
+    document.getElementById('refreshDataBtn').addEventListener('click', fetchResponses);
+    document.getElementById('searchInput').addEventListener('input', renderTableOnly);
+
+    function computeStats(rows) {
+      const n = rows.length;
+      const avgMindset = n ? (rows.reduce((a, r) => a + r.mindsetScore, 0) / n) : 0;
+      const avgConf = n ? (rows.reduce((a, r) => a + r.confidenceScore, 0) / n) : 0;
+      const skillCounts = {};
+      const devCounts = {};
+      rows.forEach(r => {
+        r.skills.forEach(s => {
+          const k = skillLabel(s);
+          skillCounts[k] = (skillCounts[k] || 0) + 1;
+        });
+        if (r.developArea && r.developArea !== '—') {
+          const d = devLabel(r.developArea);
+          devCounts[d] = (devCounts[d] || 0) + 1;
+        }
+      });
+      const topSkill = Object.entries(skillCounts).sort((a, b) => b[1] - a[1])[0];
+      const topDev = Object.entries(devCounts).sort((a, b) => b[1] - a[1])[0];
+      const lowConf = rows.filter(r => r.confidenceScore > 0 && r.confidenceScore <= 3).length;
+      return { n, avgMindset, avgConf, skillCounts, devCounts, topSkill, topDev, lowConf };
+    }
+
+    function renderDashboard() {
+      document.getElementById('reportDate').textContent = new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+      const stats = computeStats(allResponses);
+      document.getElementById('kpiTotalVal').textContent = String(stats.n);
+      document.getElementById('kpiMindsetVal').textContent = `${stats.avgMindset.toFixed(1)} / 5`;
+      document.getElementById('kpiConfVal').textContent = `${stats.avgConf.toFixed(1)} / 5`;
+      document.getElementById('kpiPriorityVal').textContent = stats.topDev ? stats.topDev[0] : '—';
+
+      // Auto-generated executive insights
+      const insightsBox = document.getElementById('insightsList');
+      if (stats.n === 0) {
+        insightsBox.innerHTML = `<div class="col-span-2 text-slate-500">${I18N[lang].noData}</div>`;
+      } else {
+        const readinessEn = stats.avgConf >= 4.2 ? 'Strong overall readiness for January.' : stats.avgConf >= 3.3 ? 'Solid foundation with targeted coaching recommended.' : 'Focused hands-on coaching is recommended before scaling.';
+        const readinessAr = stats.avgConf >= 4.2 ? 'جاهزية الفريق عالية لدخول يناير بثقة.' : stats.avgConf >= 3.3 ? 'الأساس جيد ومستقر مع احتياج لتدريب مركّز على نقاط محددة.' : 'يُنصح بتكثيف التدريب العملي الفردي قبل التوسع.';
+        const gap = stats.avgMindset - stats.avgConf;
+        const gapLine = lang === 'en'
+          ? (gap >= 0.4 ? `Mindset clarity (${stats.avgMindset.toFixed(1)}) is ahead of execution confidence (${stats.avgConf.toFixed(1)}) — practice and role-play will close this gap.` : `Mindset clarity (${stats.avgMindset.toFixed(1)}) and January confidence (${stats.avgConf.toFixed(1)}) are well aligned.`)
+          : (gap >= 0.4 ? `وضوح الميندسيت (${stats.avgMindset.toFixed(1)}) أعلى من ثقة التطبيق (${stats.avgConf.toFixed(1)}) — الـ Role-Play والتطبيق العملي هما اللي هيقفلوا الفجوة.` : `وضوح الميندسيت (${stats.avgMindset.toFixed(1)}) متوازن مع ثقة التطبيق في يناير (${stats.avgConf.toFixed(1)}).`);
+        const items = lang === 'en' ? [
+          `<strong>Readiness Pulse:</strong> ${readinessEn}`,
+          `<strong>Mindset vs. Confidence:</strong> ${gapLine}`,
+          `<strong>Strongest Takeaway:</strong> ${stats.topSkill ? `${stats.topSkill[0]} (${stats.topSkill[1]} agents)` : '—'} resonated most across the team.`,
+          `<strong>#1 Coaching Focus:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} agents)` : '—'} — ${stats.lowConf} agent(s) rated confidence 3 or below.`
+        ] : [
+          `<strong>نبض الجاهزية:</strong> ${readinessAr}`,
+          `<strong>الميندسيت مقابل التطبيق:</strong> ${gapLine}`,
+          `<strong>أقوى مهارة وصلت للفريق:</strong> ${stats.topSkill ? `${stats.topSkill[0]} (${stats.topSkill[1]} موظف)` : '—'}.`,
+          `<strong>أولوية التدريب القادمة:</strong> ${stats.topDev ? `${stats.topDev[0]} (${stats.topDev[1]} موظف)` : '—'} — عدد اللي تقييم ثقتهم 3 أو أقل: ${stats.lowConf}.`
+        ];
+        insightsBox.innerHTML = items.map(txt => `<div class="bg-white rounded-xl p-3.5 border border-slate-200">${txt}</div>`).join('');
+      }
+
+      // Charts
+      const skLabels = Object.keys(stats.skillCounts);
+      const skValues = Object.values(stats.skillCounts);
+      if (skillsChartObj) skillsChartObj.destroy();
+      skillsChartObj = new Chart(document.getElementById('skillsChart'), {
+        type: 'bar',
+        data: { labels: skLabels, datasets: [{ data: skValues, backgroundColor: '#0d9488', borderRadius: 8 }] },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } } }
+        }
+      });
+
+      const dvLabels = Object.keys(stats.devCounts);
+      const dvValues = Object.values(stats.devCounts);
+      if (devChartObj) devChartObj.destroy();
+      devChartObj = new Chart(document.getElementById('devChart'), {
+        type: 'doughnut',
+        data: {
+          labels: dvLabels,
+          datasets: [{ data: dvValues, backgroundColor: ['#0f2137', '#0d9488', '#d97706', '#3b82f6', '#64748b', '#14b8a6'] }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      renderTableOnly();
+    }
+
+    function renderTableOnly() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = allResponses.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+      const tbody = document.getElementById('responsesTableBody');
+      const empty = document.getElementById('emptyState');
+      if (filtered.length === 0) {
+        tbody.innerHTML = ''; empty.classList.remove('hidden'); return;
+      }
+      empty.classList.add('hidden');
+      const align = lang === 'en' ? 'text-left' : 'text-right';
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="p-3 font-bold text-[#0f2137] whitespace-nowrap ${align}">${esc(r.name)}</td>
+          <td class="p-3 font-extrabold text-teal-700 ltr text-center">${r.mindsetScore}/5</td>
+          <td class="p-3 font-extrabold text-amber-700 ltr text-center">${r.confidenceScore}/5</td>
+          <td class="p-3 text-xs ${align}">${r.skills.map(s => `<span class="inline-block bg-slate-100 rounded-md px-2 py-0.5 m-0.5">${esc(skillLabel(s))}</span>`).join('')}</td>
+          <td class="p-3 text-xs font-semibold text-[#0f2137] ${align}">${esc(devLabel(r.developArea))}</td>
+          <td class="p-3 text-xs text-slate-700 ${align}">${esc(r.proudWin)}</td>
+          <td class="p-3 text-xs text-slate-700 ${align}">${esc(r.nextGoal)}</td>
+          <td class="p-3 text-xs text-slate-700 ${align}">${esc(r.supportNeeded)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    // Export PNG Screenshot
+    document.getElementById('downloadPngBtn').addEventListener('click', async () => {
+      const area = document.getElementById('reportCaptureArea');
+      if (typeof html2canvas !== 'function') {
+        showToast(lang === 'en' ? 'Image export unavailable offline.' : 'تعذّر تحميل أداة الصورة.');
+        return;
+      }
+      showToast(lang === 'en' ? 'Generating high-res PNG...' : 'جاري تجهيز صورة التقرير...');
+      const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      const link = document.createElement('a');
+      link.download = `SS_Team_Insights_${new Date().toISOString().slice(0, 10)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Export CSV
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const headers = ['Timestamp', 'Name', 'Mindset Score', 'Confidence Score', 'Skills Gained', 'Development Area', 'Proud Win', 'January Goal', 'Support Needed', 'Feedback'];
+      const rows = allResponses.map(r => [r.timestamp, r.name, r.mindsetScore, r.confidenceScore, r.skills.join('; '), r.developArea, r.proudWin, r.nextGoal, r.supportNeeded, r.openFeedback]);
+      const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `SS_Team_Reflections_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click(); URL.revokeObjectURL(url);
+    });
+
+    // Init
+    renderScale('mindsetScale', 0, v => mindsetVal = v);
+    renderScale('confidenceScale', 0, v => confidenceVal = v);
+    applyLanguage();
+  </script>
+</body>
+</html>
