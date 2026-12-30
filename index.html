@@ -110,100 +110,101 @@
         </p>
       </div>
 
-      <form id="reflectionForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-7">
-        <!-- Name -->
-        <div>
-          <label for="agentName" class="block font-bold text-[#0f2137] mb-2">
+      <form id="reflectionForm" class="space-y-5">
+        <!-- Name Card -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <label for="agentName" class="block font-extrabold text-[#0f2137] text-sm sm:text-base mb-2">
             <span data-i18n="qName">اسمك</span> <span class="text-rose-500">*</span>
           </label>
           <input id="agentName" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm" data-i18n-placeholder="qNamePlaceholder" placeholder="اكتب اسمك هنا..." />
         </div>
 
-        <!-- Part 1 Divider -->
-        <div class="border-t border-slate-200 pt-6">
-          <div class="text-xs font-bold text-teal-700 uppercase tracking-wider mb-1 ltr" data-i18n="part1Tag">PART 1 • LOOKING BACK</div>
-          <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="part1Title">تقييمك للفترة اللي فاتت</h2>
+        <!-- SECTION 1: SERVICE FIRST (Most Important) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border-2 border-teal-200/80 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-teal-100 pb-3.5">
+            <div>
+              <span class="inline-block text-[10px] font-extrabold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec1Tag">01 • SERVICE FIRST</span>
+              <h2 class="text-lg font-extrabold text-[#0f2137] mt-1.5" data-i18n="sec1Title">الجزء الأول: السيرفس (الأساس والأهم)</h2>
+            </div>
+            <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full" data-i18n="sec1Badge">الأهم</span>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0f2137] text-sm sm:text-base mb-1">
+              <span data-i18n="qMindset">قد إيه أسلوب «Sales Start with Service» بقى واضح وبتطبّقه بثقة؟</span> <span class="text-rose-500">*</span>
+            </label>
+            <p class="text-xs text-slate-500 mb-3" data-i18n="scaleMindsetHint">1 = لسه مش واضح كفاية  •  5 = واضح تماماً وبطبّقه بثقة</p>
+            <div class="flex gap-2 sm:gap-3" id="mindsetScale"></div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0f2137] text-sm sm:text-base mb-1">
+              <span data-i18n="qServiceSkills">أكتر مهارات سيرفس فرقت معاك؟</span> <span class="text-rose-500">*</span>
+            </label>
+            <p class="text-xs text-slate-500 mb-2.5" data-i18n="skillsHint">اختار مهارة واحدة أو أكتر</p>
+            <div class="flex flex-wrap gap-2.5" id="serviceSkillsChips"></div>
+          </div>
         </div>
 
-        <!-- Mindset Score -->
-        <div>
-          <label class="block font-bold text-[#0f2137] mb-1">
-            <span data-i18n="qMindset">قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟</span> <span class="text-rose-500">*</span>
-          </label>
-          <p class="text-xs text-slate-500 mb-3" data-i18n="scaleMindsetHint">1 = لسه مش واضح كفاية  •  5 = واضح تماماً وبطبّقه بثقة</p>
-          <div class="flex gap-2 sm:gap-3" id="mindsetScale"></div>
+        <!-- SECTION 2: SALES & JANUARY READINESS -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-amber-200/90 space-y-5">
+          <div class="border-b border-amber-100 pb-3.5">
+            <span class="inline-block text-[10px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec2Tag">02 • SALES &amp; READINESS</span>
+            <h2 class="text-lg font-extrabold text-[#0f2137] mt-1.5" data-i18n="sec2Title">الجزء الثاني: السيلز وجاهزية يناير</h2>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0f2137] text-sm sm:text-base mb-1">
+              <span data-i18n="qConfidence">قد إيه واثق وجاهز تطبّق مهارات السيلز باستمرار في يناير؟</span> <span class="text-rose-500">*</span>
+            </label>
+            <p class="text-xs text-slate-500 mb-3" data-i18n="scaleConfHint">1 = محتاج دعم كبير  •  5 = جاهز وواثق جداً</p>
+            <div class="flex gap-2 sm:gap-3" id="confidenceScale"></div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0f2137] text-sm sm:text-base mb-1">
+              <span data-i18n="qSalesSkills">أكتر مهارات سيلز فرقت معاك؟</span>
+            </label>
+            <p class="text-xs text-slate-500 mb-2.5" data-i18n="salesSkillsHint">اختار لو ينطبق</p>
+            <div class="flex flex-wrap gap-2.5" id="salesSkillsChips"></div>
+          </div>
+
+          <div>
+            <label for="developArea" class="block font-bold text-[#0f2137] text-sm sm:text-base mb-2">
+              <span data-i18n="qDevelop">أكتر نقطة حابب تركز وتطوّرها أكتر الفترة الجاية؟</span> <span class="text-rose-500">*</span>
+            </label>
+            <select id="developArea" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm"></select>
+          </div>
         </div>
 
-        <!-- Skills Gained (Multi-select) -->
-        <div>
-          <label class="block font-bold text-[#0f2137] mb-1">
-            <span data-i18n="qSkills">إيه أكتر حاجات اتعلمتها وفرقت معاك فعلاً في شغلك؟ (اختار كل اللي ينطبق)</span> <span class="text-rose-500">*</span>
-          </label>
-          <p class="text-xs text-slate-500 mb-3" data-i18n="skillsHint">اختار مهارة واحدة أو أكتر</p>
-          <div class="flex flex-wrap gap-2" id="skillsChips"></div>
-        </div>
+        <!-- SECTION 3: QUICK SUPPORT & SINGLE OPTIONAL NOTE -->
+        <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-5">
+          <div class="border-b border-slate-100 pb-3.5">
+            <span class="inline-block text-[10px] font-extrabold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider ltr" data-i18n="sec3Tag">03 • QUICK WRAP-UP</span>
+            <h2 class="text-lg font-extrabold text-[#0f2137] mt-1.5" data-i18n="sec3Title">دعمك المطلوب وملاحظة سريعة</h2>
+          </div>
 
-        <!-- Proud Win -->
-        <div>
-          <label for="proudWin" class="block font-bold text-[#0f2137] mb-2">
-            <span data-i18n="qWin">احكي موقف واحد طبّقت فيه اللي اتعلمته وحسّيت إنه نجح أو فرّق مع ولي الأمر</span> <span class="text-rose-500">*</span>
-          </label>
-          <textarea id="proudWin" rows="3" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qWinPlaceholder" placeholder="مثلاً: مكالمة قدرت أهدّي فيها ولي أمر أو أثبّت جدول مريح..."></textarea>
-        </div>
+          <div>
+            <label class="block font-bold text-[#0f2137] text-sm sm:text-base mb-2">
+              <span data-i18n="qSupportQuick">أكتر نوع دعم هيفيدك دلوقتي؟</span> <span class="text-rose-500">*</span>
+            </label>
+            <div class="flex flex-wrap gap-2" id="supportChips"></div>
+          </div>
 
-        <!-- Part 2 Divider -->
-        <div class="border-t border-slate-200 pt-6">
-          <div class="text-xs font-bold text-amber-700 uppercase tracking-wider mb-1 ltr" data-i18n="part2Tag">PART 2 • LOOKING AHEAD</div>
-          <h2 class="text-lg font-extrabold text-[#0f2137]" data-i18n="part2Title">استعدادك للفترة الجاية (يناير)</h2>
-        </div>
+          <div>
+            <label for="quickNote" class="block font-bold text-[#0f2137] text-sm sm:text-base mb-2" data-i18n="qQuickNote">
+              موقف نجاح أو ملاحظة سريعة (اختياري)
+            </label>
+            <textarea id="quickNote" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qQuickNotePh" placeholder="سطر واحد أو اتنين لو حابب تضيف حاجة..."></textarea>
+          </div>
 
-        <!-- Confidence Score -->
-        <div>
-          <label class="block font-bold text-[#0f2137] mb-1">
-            <span data-i18n="qConfidence">قد إيه واثق وجاهز تطبّق المهارات دي باستمرار في يناير؟</span> <span class="text-rose-500">*</span>
-          </label>
-          <p class="text-xs text-slate-500 mb-3" data-i18n="scaleConfHint">1 = محتاج دعم كبير  •  5 = جاهز وواثق جداً</p>
-          <div class="flex gap-2 sm:gap-3" id="confidenceScale"></div>
-        </div>
-
-        <!-- Biggest Area to Develop -->
-        <div>
-          <label for="developArea" class="block font-bold text-[#0f2137] mb-2">
-            <span data-i18n="qDevelop">إيه أكتر نقطة حاسس إنك محتاج تركز عليها وتطوّرها أكتر الفترة الجاية؟</span> <span class="text-rose-500">*</span>
-          </label>
-          <select id="developArea" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm"></select>
-        </div>
-
-        <!-- Practical Goal -->
-        <div>
-          <label for="nextGoal" class="block font-bold text-[#0f2137] mb-2">
-            <span data-i18n="qGoal">إيه عادة أو هدف عملي واحد ناوي تثبّته في شغلك أول ما نبدأ يناير؟</span> <span class="text-rose-500">*</span>
-          </label>
-          <textarea id="nextGoal" rows="2" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qGoalPlaceholder" placeholder="اكتب خطوة واضحة ومحددة..."></textarea>
-        </div>
-
-        <!-- Support Needed -->
-        <div>
-          <label for="supportNeeded" class="block font-bold text-[#0f2137] mb-2">
-            <span data-i18n="qSupport">إيه نوع الدعم أو التدريب اللي لو أخدته دلوقتي هيفرق معاك جداً؟</span> <span class="text-rose-500">*</span>
-          </label>
-          <textarea id="supportNeeded" rows="2" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qSupportPlaceholder" placeholder="مثال: Role-play للاعتراضات، أمثلة لمكالمات ناجحة، مراجعة خطة..."></textarea>
-        </div>
-
-        <!-- Optional Feedback -->
-        <div>
-          <label for="openFeedback" class="block font-bold text-[#0f2137] mb-2" data-i18n="qFeedback">
-            أي ملاحظة أو اقتراح إضافي لتحسين الشرح أو المتابعة؟ (اختياري)
-          </label>
-          <textarea id="openFeedback" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm leading-relaxed" data-i18n-placeholder="qFeedbackPlaceholder" placeholder="مساحتك المفتوحة..."></textarea>
-        </div>
-
-        <!-- Submit -->
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div id="formError" class="text-sm font-bold text-rose-600 hidden"></div>
-          <button id="submitBtn" type="submit" class="w-full sm:w-auto bg-[#0f2137] hover:bg-[#1a3556] text-white font-extrabold px-10 py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-            <span data-i18n="btnSubmit">إرسال التقييم</span>
-          </button>
+          <!-- Submit -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div id="formError" class="text-sm font-bold text-rose-600 hidden"></div>
+            <button id="submitBtn" type="submit" class="w-full sm:w-auto bg-[#0f2137] hover:bg-[#1a3556] text-white font-extrabold px-10 py-3.5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+              <span data-i18n="btnSubmit">إرسال التقييم</span>
+            </button>
+          </div>
         </div>
       </form>
 
@@ -379,11 +380,11 @@
             <table class="w-full text-xs sm:text-sm text-right border-collapse">
               <thead class="bg-[#0f2137] text-white text-xs">
                 <tr>
-                  <th class="py-3 px-3.5 whitespace-nowrap font-bold w-[12%]" data-i18n="thName">الموظف</th>
-                  <th class="py-3 px-3 whitespace-nowrap text-center font-bold w-[14%]" data-i18n="thScores">التقييم (سيرفس / يناير)</th>
-                  <th class="py-3 px-3 font-bold w-[26%]" data-i18n="thSkills">أهم المهارات</th>
-                  <th class="py-3 px-3 font-bold w-[18%]" data-i18n="thDevelop">أولوية التطوير</th>
-                  <th class="py-3 px-3.5 font-bold w-[30%]" data-i18n="thNotes">موقف النجاح • الهدف • الدعم</th>
+                  <th class="py-3 px-3.5 whitespace-nowrap font-bold w-[16%]" data-i18n="thName">الموظف</th>
+                  <th class="py-3 px-3 whitespace-nowrap text-center font-bold w-[18%]" data-i18n="thScores">السيرفس / يناير</th>
+                  <th class="py-3 px-3 font-bold w-[30%]" data-i18n="thSkills">أهم المهارات</th>
+                  <th class="py-3 px-3 font-bold w-[22%]" data-i18n="thDevelop">أولوية التطوير</th>
+                  <th class="py-3 px-3 text-center whitespace-nowrap font-bold w-[14%]" data-i18n="thDetails">التفاصيل</th>
                 </tr>
               </thead>
               <tbody id="responsesTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
@@ -560,6 +561,38 @@
     </section>
   </main>
 
+  <!-- Agent Response Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+        <div>
+          <h3 id="detName" class="text-xl font-extrabold text-[#0f2137]">—</h3>
+          <div id="detDate" class="text-xs text-slate-400 font-semibold ltr mt-0.5"></div>
+        </div>
+        <button id="detCloseBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-teal-50 border border-teal-100 rounded-xl p-3 text-center">
+          <div class="text-[11px] font-bold text-teal-700" data-i18n="thMindset">السيرفس</div>
+          <div id="detSvc" class="text-xl font-extrabold text-teal-800 ltr mt-0.5">—</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 text-center">
+          <div class="text-[11px] font-bold text-amber-800" data-i18n="thConf">يناير</div>
+          <div id="detJan" class="text-xl font-extrabold text-amber-800 ltr mt-0.5">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-500 mb-1.5" data-i18n="thSkills">أهم المهارات</div>
+        <div id="detSkills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-500 mb-1" data-i18n="thDevelop">أولوية التطوير</div>
+        <div id="detDev" class="text-sm font-bold text-[#0f2137] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 break-words">—</div>
+      </div>
+      <div id="detNotesWrap" class="space-y-2.5 text-sm"></div>
+    </div>
+  </div>
+
   <!-- Password Modal -->
   <div id="pwModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl">
@@ -586,6 +619,7 @@
     let mindsetVal = 0;
     let confidenceVal = 0;
     let selectedSkills = new Set();
+    let selectedSupport = '';
     let allResponses = [];
     let serviceChartObj = null;
     let salesChartObj = null;
@@ -596,6 +630,13 @@
       { id: 'consumption_schedule', ar: 'الحصص والجدول الثابت (Consumption & Schedule)', en: 'Consumption & Fixed Schedule' },
       { id: 'value_objections', ar: 'القيمة والاعتراضات (Value & Objections)', en: 'Value & Objections' },
       { id: 'referral_followup', ar: 'الـ Referral والمتابعة (Referrals & Follow-Up)', en: 'Referrals & Follow-Up' }
+    ];
+
+    const SUPPORT_OPTIONS = [
+      { id: 'roleplay', ar: 'Role-play للاعتراضات', en: 'Objection Role-Play' },
+      { id: 'calls', ar: 'أمثلة لمكالمات ناجحة', en: 'Sample Winning Calls' },
+      { id: 'schedule', ar: 'مراجعة جدول ثابت', en: 'Schedule Review' },
+      { id: 'coaching', ar: 'متابعة 1-on-1', en: '1-on-1 Coaching' }
     ];
 
     const DEV_OPTIONS = [
@@ -655,6 +696,21 @@
         heroDesc: 'خد دقيقتين وشارك رأيك بصراحة: إيه اللي فرق معاك، إيه اللي حابب تطوّره أكتر، وإزاي أقدر أساعدك تبدأ يناير بقوة.',
         qName: 'اسمك',
         qNamePlaceholder: 'اكتب اسمك هنا...',
+        sec1Tag: '01 • SERVICE FIRST',
+        sec1Title: 'الجزء الأول: السيرفس (الأساس والأهم)',
+        sec1Badge: 'الأهم',
+        qServiceSkills: 'أكتر مهارات سيرفس فرقت معاك؟',
+        sec2Tag: '02 • SALES & READINESS',
+        sec2Title: 'الجزء الثاني: السيلز وجاهزية يناير',
+        qSalesSkills: 'أكتر مهارات سيلز فرقت معاك؟',
+        salesSkillsHint: 'اختار لو ينطبق',
+        sec3Tag: '03 • QUICK WRAP-UP',
+        sec3Title: 'دعمك المطلوب وملاحظة سريعة',
+        qSupportQuick: 'أكتر نوع دعم هيفيدك دلوقتي؟',
+        qQuickNote: 'موقف نجاح أو ملاحظة سريعة (اختياري)',
+        qQuickNotePh: 'سطر واحد أو اتنين لو حابب تضيف حاجة...',
+        thDetails: 'التفاصيل',
+        btnViewDetails: 'عرض',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'تقييمك للفترة اللي فاتت',
         qMindset: 'قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟',
@@ -761,6 +817,21 @@
         heroDesc: 'Take two minutes to reflect honestly: what clicked for you, what you want to strengthen next, and how we can best support you in January.',
         qName: 'Your Name',
         qNamePlaceholder: 'Enter your full name...',
+        sec1Tag: '01 • SERVICE FIRST',
+        sec1Title: 'Part 1: Service (Core Priority)',
+        sec1Badge: 'Priority',
+        qServiceSkills: 'Which Service skills helped you most?',
+        sec2Tag: '02 • SALES & READINESS',
+        sec2Title: 'Part 2: Sales & January Readiness',
+        qSalesSkills: 'Which Sales skills helped you most?',
+        salesSkillsHint: 'Select if applicable',
+        sec3Tag: '03 • QUICK WRAP-UP',
+        sec3Title: 'Support Needed & Quick Note',
+        qSupportQuick: 'What support would help you most right now?',
+        qQuickNote: 'Proud win or quick note (optional)',
+        qQuickNotePh: 'One or two lines if you want to add anything...',
+        thDetails: 'Details',
+        btnViewDetails: 'View',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'Reflecting on the Transition Period',
         qMindset: 'How clearly do you understand and apply the "Sales Start with Service" mindset compared to Day 1?',
@@ -866,13 +937,17 @@
       });
     }
 
-    function renderSkills() {
-      const el = document.getElementById('skillsChips');
-      el.innerHTML = SKILL_OPTIONS.map(s => `
-        <button type="button" data-id="${s.id}" class="chip-btn px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${selectedSkills.has(s.id) ? 'selected' : 'bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500'}">
+    function renderSkillGroup(containerId, ids, activeCls) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = ids.map(id => {
+        const s = SKILL_OPTIONS.find(x => x.id === id);
+        if (!s) return '';
+        const isOn = selectedSkills.has(s.id);
+        return `<button type="button" data-id="${s.id}" class="px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition ${isOn ? activeCls : 'bg-slate-50 border-slate-300 text-slate-700 hover:border-slate-400'}">
           ${lang === 'en' ? s.en : s.ar}
-        </button>
-      `).join('');
+        </button>`;
+      }).join('');
       el.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.id;
@@ -881,6 +956,29 @@
           renderSkills();
         });
       });
+    }
+
+    function renderSupportChips() {
+      const el = document.getElementById('supportChips');
+      if (!el) return;
+      el.innerHTML = SUPPORT_OPTIONS.map(opt => {
+        const isOn = selectedSupport === opt.id;
+        return `<button type="button" data-id="${opt.id}" class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${isOn ? 'bg-[#0f2137] text-white border-[#0f2137]' : 'bg-slate-50 border-slate-300 text-slate-700 hover:border-teal-500'}">
+          ${lang === 'en' ? opt.en : opt.ar}
+        </button>`;
+      }).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedSupport = btn.dataset.id;
+          renderSupportChips();
+        });
+      });
+    }
+
+    function renderSkills() {
+      renderSkillGroup('serviceSkillsChips', ['trust_discovery', 'consumption_schedule'], 'bg-teal-600 text-white border-teal-600 shadow-sm');
+      renderSkillGroup('salesSkillsChips', ['value_objections', 'referral_followup'], 'bg-amber-500 text-white border-amber-500 shadow-sm');
+      renderSupportChips();
     }
 
     function renderDevSelect() {
@@ -933,11 +1031,16 @@
       e.preventDefault();
       const errBox = document.getElementById('formError');
       errBox.classList.add('hidden');
-      if (!mindsetVal || !confidenceVal || selectedSkills.size === 0) {
-        errBox.textContent = I18N[lang].errRequired;
+      if (!mindsetVal || !confidenceVal || selectedSkills.size === 0 || !selectedSupport) {
+        errBox.textContent = lang === 'en'
+          ? 'Please select Service score, Sales confidence, at least one skill, and support needed.'
+          : 'من فضلك اختار تقييم السيرفس، جاهزية يناير، مهارة واحدة على الأقل، ونوع الدعم.';
         errBox.classList.remove('hidden');
         return;
       }
+
+      const supportObj = SUPPORT_OPTIONS.find(x => x.id === selectedSupport);
+      const quickTxt = document.getElementById('quickNote').value.trim();
 
       const payload = {
         timestamp: new Date().toISOString(),
@@ -953,10 +1056,10 @@
           const d = DEV_OPTIONS.find(x => x.id === id);
           return d ? d.en : id;
         })(),
-        proudWin: document.getElementById('proudWin').value.trim(),
-        nextGoal: document.getElementById('nextGoal').value.trim(),
-        supportNeeded: document.getElementById('supportNeeded').value.trim(),
-        openFeedback: document.getElementById('openFeedback').value.trim()
+        proudWin: quickTxt,
+        nextGoal: '',
+        supportNeeded: supportObj ? supportObj.en : selectedSupport,
+        openFeedback: ''
       };
 
       const btn = document.getElementById('submitBtn');
@@ -989,7 +1092,7 @@
 
     document.getElementById('newResponseBtn').addEventListener('click', () => {
       document.getElementById('reflectionForm').reset();
-      mindsetVal = 0; confidenceVal = 0; selectedSkills.clear();
+      mindsetVal = 0; confidenceVal = 0; selectedSkills.clear(); selectedSupport = '';
       renderScale('mindsetScale', 0, v => mindsetVal = v);
       renderScale('confidenceScale', 0, v => confidenceVal = v);
       renderSkills();
@@ -1707,10 +1810,6 @@
       }
       empty.classList.add('hidden');
 
-      const lblWin = lang === 'en' ? 'Win:' : 'نجاح:';
-      const lblGoal = lang === 'en' ? 'Goal:' : 'هدف:';
-      const lblSup = lang === 'en' ? 'Support:' : 'دعم:';
-
       tbody.innerHTML = filtered.map((r, idx) => {
         const mergedSkills = Array.from(new Set(r.skills.map(s => matchSkillId(s) || s)));
         const skillChips = mergedSkills.map(s => {
@@ -1721,30 +1820,69 @@
           return `<span class="inline-flex items-center border rounded-lg px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${chipCls}">${esc(shortBarLabel(skillLabel(s)))}</span>`;
         }).join('');
 
-        const notesParts = [];
-        if (r.proudWin && r.proudWin !== '—') notesParts.push(`<div><span class="font-bold text-[#0f2137]">${lblWin}</span> <span class="text-slate-600">${esc(r.proudWin)}</span></div>`);
-        if (r.nextGoal && r.nextGoal !== '—') notesParts.push(`<div><span class="font-bold text-[#0f2137]">${lblGoal}</span> <span class="text-slate-600">${esc(r.nextGoal)}</span></div>`);
-        if (r.supportNeeded && r.supportNeeded !== '—') notesParts.push(`<div><span class="font-bold text-[#0f2137]">${lblSup}</span> <span class="text-slate-600">${esc(r.supportNeeded)}</span></div>`);
-
         return `
-        <tr class="${idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'} hover:bg-teal-50/30 transition align-top">
-          <td class="py-3 px-3.5 font-extrabold text-[#0f2137] whitespace-nowrap text-right">${esc(r.name)}</td>
-          <td class="py-3 px-2.5 text-center">
-            <div class="flex flex-col items-center gap-1.5">
-              <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500"><span>${lang === 'en' ? 'Svc' : 'سيرفس'}</span>${scoreBadge(r.mindsetScore, 'teal')}</div>
-              <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-500"><span>${lang === 'en' ? 'Jan' : 'يناير'}</span>${scoreBadge(r.confidenceScore, 'amber')}</div>
+        <tr data-row-idx="${idx}" class="resp-row cursor-pointer ${idx % 2 === 1 ? 'bg-slate-50/60' : 'bg-white'} hover:bg-teal-50/40 transition align-middle">
+          <td class="py-3.5 px-3.5 font-extrabold text-[#0f2137] whitespace-nowrap text-right">${esc(r.name)}</td>
+          <td class="py-3.5 px-2.5 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              ${scoreBadge(r.mindsetScore, 'teal')}
+              ${scoreBadge(r.confidenceScore, 'amber')}
             </div>
           </td>
-          <td class="py-3 px-3 text-right">
-            <div class="flex flex-wrap gap-1.5">${skillChips}</div>
+          <td class="py-3.5 px-3 text-right">
+            <div class="flex flex-wrap gap-1">${skillChips}</div>
           </td>
-          <td class="py-3 px-3 text-xs font-bold text-[#0f2137] text-right leading-relaxed">
-            <span class="inline-block bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1">${esc(shortBarLabel(devLabel(r.developArea)))}</span>
+          <td class="py-3.5 px-3 text-xs font-bold text-[#0f2137] text-right">
+            <span class="inline-block bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1 break-words">${esc(shortBarLabel(devLabel(r.developArea)))}</span>
           </td>
-          <td class="py-3 px-3.5 text-xs text-right leading-relaxed space-y-1">${notesParts.join('') || '<span class="text-slate-400">—</span>'}</td>
+          <td class="py-3.5 px-3 text-center">
+            <button type="button" class="px-3 py-1.5 rounded-lg bg-[#0f2137] hover:bg-[#1a3556] text-white text-xs font-bold transition">${I18N[lang].btnViewDetails}</button>
+          </td>
         </tr>`;
       }).join('');
+
+      tbody.querySelectorAll('.resp-row').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const item = filtered[Number(tr.dataset.rowIdx)];
+          if (item) openDetailModal(item);
+        });
+      });
     }
+
+
+    function openDetailModal(r) {
+      document.getElementById('detName').textContent = r.name || '—';
+      document.getElementById('detDate').textContent = r.timestamp ? r.timestamp.slice(0, 10) : '';
+      document.getElementById('detSvc').textContent = `${r.mindsetScore}/5`;
+      document.getElementById('detJan').textContent = `${r.confidenceScore}/5`;
+      document.getElementById('detDev').textContent = shortBarLabel(devLabel(r.developArea));
+      const merged = Array.from(new Set(r.skills.map(s => matchSkillId(s) || s)));
+      document.getElementById('detSkills').innerHTML = merged.map(s => {
+        const isSvc = SERVICE_SKILL_IDS.includes(s);
+        return `<span class="inline-flex border rounded-lg px-2.5 py-1 text-xs font-bold ${isSvc ? 'bg-teal-50 text-teal-800 border-teal-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">${esc(shortBarLabel(skillLabel(s)))}</span>`;
+      }).join('');
+      const notes = [];
+      if (r.supportNeeded && r.supportNeeded !== '—') notes.push({ lbl: lang === 'en' ? 'Support Needed' : 'الدعم المطلوب', txt: r.supportNeeded, cls: 'bg-teal-50/60 border-teal-100' });
+      if (r.proudWin && r.proudWin !== '—') notes.push({ lbl: lang === 'en' ? 'Win / Quick Note' : 'موقف النجاح / ملاحظة', txt: r.proudWin, cls: 'bg-slate-50 border-slate-200' });
+      if (r.nextGoal && r.nextGoal !== '—') notes.push({ lbl: lang === 'en' ? 'January Goal' : 'هدف يناير', txt: r.nextGoal, cls: 'bg-amber-50/60 border-amber-100' });
+      document.getElementById('detNotesWrap').innerHTML = notes.map(n => `
+        <div class="border rounded-xl p-3.5 ${n.cls}">
+          <div class="text-xs font-extrabold text-[#0f2137] mb-1">${n.lbl}</div>
+          <div class="text-sm text-slate-700 leading-relaxed break-words whitespace-pre-wrap">${esc(n.txt)}</div>
+        </div>
+      `).join('');
+      const m = document.getElementById('detailModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    document.getElementById('detCloseBtn').addEventListener('click', () => {
+      const m = document.getElementById('detailModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        e.target.classList.add('hidden'); e.target.classList.remove('flex');
+      }
+    });
 
     function esc(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
