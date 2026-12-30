@@ -92,6 +92,25 @@
       box-shadow: 0 12px 28px rgba(15,33,55,0.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* Clean solid-surface overrides during PNG export so html2canvas renders razor-sharp */
+    .exporting,
+    .exporting .glass-card,
+    .exporting .glass-soft {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      box-shadow: 0 2px 10px rgba(15, 33, 55, 0.05) !important;
+    }
+    .exporting.glass-soft {
+      background: #f4f7fb !important;
+    }
+    .exporting .overflow-x-auto {
+      overflow: visible !important;
+    }
+    .exporting .no-print {
+      display: none !important;
+    }
     @media print {
       header, .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -293,8 +312,29 @@
           </div>
         </div>
 
-        <!-- 1-Line Auto Executive Summary (for instant PNG scan) -->
-        <div id="execOneLiner" class="glass-card rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#0f2137] border-r-4 border-r-teal-600 leading-relaxed hidden"></div>
+        <!-- Structured Executive Summary: Strengths & Weaknesses Bullets -->
+        <div id="execOneLiner" class="glass-card rounded-2xl p-5 hidden">
+          <div class="flex items-center justify-between border-b border-slate-200/70 pb-2.5 mb-3.5">
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0f2137]" data-i18n="execSumTitle">الملخص التنفيذي (Executive Summary)</h2>
+            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider ltr">STRENGTHS &amp; GAPS</span>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-teal-50/70 border border-teal-200/80 rounded-xl p-3.5">
+              <div class="text-xs font-extrabold text-teal-800 mb-2 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                <span data-i18n="execStrHead">نقاط القوة (Strengths)</span>
+              </div>
+              <ul id="execStrengthsList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc list-inside"></ul>
+            </div>
+            <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3.5">
+              <div class="text-xs font-extrabold text-rose-800 mb-2 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+                <span data-i18n="execWeakHead">نقاط تحتاج تحسين (Weaknesses &amp; Focus)</span>
+              </div>
+              <ul id="execWeakList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc list-inside"></ul>
+            </div>
+          </div>
+        </div>
 
         <!-- Executive 4-KPI Summary Strip -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -362,7 +402,7 @@
                 <div id="secServiceAvgBadge" class="text-base font-extrabold text-teal-800 ltr">0.0</div>
               </div>
             </div>
-            <div class="relative h-48">
+            <div class="relative h-56">
               <canvas id="serviceChart"></canvas>
             </div>
           </div>
@@ -380,7 +420,7 @@
                 <div id="secSalesAvgBadge" class="text-base font-extrabold text-amber-900 ltr">0.0</div>
               </div>
             </div>
-            <div class="relative h-48">
+            <div class="relative h-56">
               <canvas id="salesChart"></canvas>
             </div>
           </div>
@@ -713,10 +753,16 @@
     let tableStatusFilter = 'all';
 
     const SKILL_OPTIONS = [
-      { id: 'trust_discovery', ar: 'الثقة والاستماع (Trust & Discovery)', en: 'Trust & Discovery' },
-      { id: 'consumption_schedule', ar: 'الحصص والجدول الثابت (Consumption & Schedule)', en: 'Consumption & Fixed Schedule' },
-      { id: 'value_objections', ar: 'القيمة والاعتراضات (Value & Objections)', en: 'Value & Objections' },
-      { id: 'referral_followup', ar: 'الـ Referral والمتابعة (Referrals & Follow-Up)', en: 'Referrals & Follow-Up' }
+      // Service Core (4)
+      { id: 'trust_discovery', ar: 'بناء الثقة والاستماع', en: 'Trust & Discovery' },
+      { id: 'consumption_schedule', ar: 'الحصص والجدول الثابت', en: 'Consumption & Fixed Schedule' },
+      { id: 'parent_care', ar: 'احتواء ولي الأمر والمتابعة', en: 'Parent Care & Follow-Up' },
+      { id: 'student_progress', ar: 'شرح تقدّم الطالب والأثر', en: 'Student Progress Updates' },
+      // Sales Core (4)
+      { id: 'value_framing', ar: 'عرض القيمة والأثر', en: 'Value Framing' },
+      { id: 'objections', ar: 'التعامل مع الاعتراضات', en: 'Handling Objections' },
+      { id: 'closing', ar: 'الإغلاق وتأكيد القرار (Closing)', en: 'Closing & Commitment' },
+      { id: 'referral', ar: 'طلب الـ Referral باحترافية', en: 'Professional Referrals' }
     ];
 
     const SUPPORT_OPTIONS = [
@@ -815,6 +861,9 @@
         fltReady: 'جاهز (4–5)',
         fltDev: 'قيد التطوير (3)',
         fltCoach: 'يحتاج متابعة (1–2)',
+        execSumTitle: 'الملخص التنفيذي (Executive Summary)',
+        execStrHead: 'نقاط القوة (Strengths)',
+        execWeakHead: 'نقاط تحتاج تحسين (Weaknesses & Focus)',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'تقييمك للفترة اللي فاتت',
         qMindset: 'قد إيه حاسس إن أسلوب «Sales Start with Service» بقى واضح ومفهوم بالنسبالك مقارنة بأول يوم؟',
@@ -846,9 +895,9 @@
         repSub: 'Sales Start with Service — ملخص شامل جاهز للمشاركة مع الإدارة',
         secServiceTitle: 'تقييم وجاهزية السيرفس (Service Readiness)',
         kpiServiceReady: 'نسبة الفهم القوي (4–5)',
-        chartServiceTitle: 'الثقة والاستماع • الحصص والجدول الثابت',
+        chartServiceTitle: 'الثقة والاستماع • الحصص والجدول • الاحتواء • تقدّم الطالب',
         secSalesTitle: 'مهارات السيلز ومدى جاهزيتهم ليناير',
-        chartSalesTitle: 'القيمة والاعتراضات • الـ Referral والمتابعة',
+        chartSalesTitle: 'عرض القيمة • الاعتراضات • الإغلاق • الـ Referral',
         kpiTotal: 'إجمالي الردود',
         kpiMindset: 'متوسط وضوح الميندسيت',
         kpiConf: 'متوسط الثقة في يناير',
@@ -952,6 +1001,9 @@
         fltReady: 'Ready (4–5)',
         fltDev: 'Developing (3)',
         fltCoach: 'Needs Coaching (1–2)',
+        execSumTitle: 'Executive Summary',
+        execStrHead: 'Key Strengths',
+        execWeakHead: 'Areas to Strengthen',
         part1Tag: 'PART 1 • LOOKING BACK',
         part1Title: 'Reflecting on the Transition Period',
         qMindset: 'How clearly do you understand and apply the "Sales Start with Service" mindset compared to Day 1?',
@@ -983,9 +1035,9 @@
         repSub: 'Sales Start with Service — Executive summary ready to share with management',
         secServiceTitle: 'Service Mindset & Readiness',
         kpiServiceReady: 'Strong Clarity (4–5)',
-        chartServiceTitle: 'Trust & Discovery • Consumption & Fixed Schedule',
+        chartServiceTitle: 'Trust • Schedule • Parent Care • Progress Updates',
         secSalesTitle: 'Sales Skills & January Readiness',
-        chartSalesTitle: 'Value & Objections • Referrals & Follow-Up',
+        chartSalesTitle: 'Value • Objections • Closing • Referrals',
         kpiTotal: 'Total Responses',
         kpiMindset: 'Avg Mindset Clarity',
         kpiConf: 'Avg January Confidence',
@@ -1021,16 +1073,24 @@
     function matchSkillId(raw) {
       const s = String(raw || '').toLowerCase();
       if (!s.trim()) return null;
+      if (s === 'closing' || s.includes('clos') || s.includes('إغلاق') || s.includes('اغلاق') || s.includes('قرار') || s.includes('commit')) return 'closing';
+      if (s === 'parent_care' || s.includes('parent care') || s.includes('احتواء') || s.includes('follow') || s.includes('متابعة')) return 'parent_care';
+      if (s === 'student_progress' || s.includes('progress') || s.includes('تقدّم') || s.includes('تقدم')) return 'student_progress';
       if (s === 'trust_discovery' || s.includes('trust') || s.includes('listen') || s.includes('discovery') || s.includes('ثقة') || s.includes('استماع') || s.includes('أسئلة')) return 'trust_discovery';
       if (s === 'consumption_schedule' || s.includes('consumption') || s.includes('schedule') || s.includes('استهلاك') || s.includes('حصص') || s.includes('جدول')) return 'consumption_schedule';
-      if (s === 'value_objections' || s.includes('value') || s.includes('objection') || s.includes('قيمة') || s.includes('اعتراض')) return 'value_objections';
-      if (s === 'referral_followup' || s.includes('referral') || s.includes('follow') || s.includes('متابعة') || s.includes('ريفرال')) return 'referral_followup';
+      if (s === 'objections' || s.includes('objection') || s.includes('اعتراض')) return 'objections';
+      if (s === 'value_framing' || s.includes('value') || s.includes('قيمة') || s.includes('أثر')) return 'value_framing';
+      if (s === 'referral' || s.includes('referral') || s.includes('ريفرال')) return 'referral';
       return null;
     }
 
     function matchDevId(raw) {
       const s = String(raw || '').toLowerCase();
       if (s === 'none' || s.includes('no specific') || s.includes('مش محتاج') || s.includes('لا أحتاج') || s.includes('nothing')) return 'none';
+      if (s === 'consumption_schedule' || s.includes('consumption') || s.includes('schedule') || s.includes('حصص') || s.includes('جدول')) return 'consumption_schedule';
+      if (s === 'trust_discovery' || s.includes('trust') || s.includes('listen') || s.includes('discovery') || s.includes('ثقة') || s.includes('استماع')) return 'trust_discovery';
+      if (s === 'value_objections' || s.includes('objection') || s.includes('value') || s.includes('اعتراض') || s.includes('قيمة')) return 'value_objections';
+      if (s === 'referral_followup' || s.includes('referral') || s.includes('follow') || s.includes('ريفرال') || s.includes('متابعة')) return 'referral_followup';
       return matchSkillId(raw);
     }
 
@@ -1098,8 +1158,8 @@
     }
 
     function renderSkills() {
-      renderSkillGroup('serviceSkillsChips', ['trust_discovery', 'consumption_schedule'], 'bg-teal-600 text-white border-teal-600 shadow-sm');
-      renderSkillGroup('salesSkillsChips', ['value_objections', 'referral_followup'], 'bg-amber-500 text-white border-amber-500 shadow-sm');
+      renderSkillGroup('serviceSkillsChips', ['trust_discovery', 'consumption_schedule', 'parent_care', 'student_progress'], 'bg-teal-600 text-white border-teal-600 shadow-sm');
+      renderSkillGroup('salesSkillsChips', ['value_framing', 'objections', 'closing', 'referral'], 'bg-amber-500 text-white border-amber-500 shadow-sm');
       renderSupportChips();
     }
 
@@ -1585,11 +1645,23 @@
         return;
       }
       showToast(lang === 'en' ? 'Generating team report PNG...' : 'جاري تجهيز صورة تقرير الفريق...');
-      const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#f8fafc', useCORS: true });
-      const link = document.createElement('a');
-      link.download = `SS_Team_Evaluation_${new Date().toISOString().slice(0, 10)}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      area.classList.add('exporting');
+      await new Promise(r => setTimeout(r, 80));
+      try {
+        const canvas = await html2canvas(area, {
+          scale: 2,
+          backgroundColor: '#f4f7fb',
+          useCORS: true,
+          logging: false,
+          ignoreElements: el => el.classList && el.classList.contains('no-print')
+        });
+        const link = document.createElement('a');
+        link.download = `SS_Team_Evaluation_${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } finally {
+        area.classList.remove('exporting');
+      }
     });
 
     // Fetch Live Data from Google Sheets Apps Script (handles object arrays, wrapped objects, or 2D arrays)
@@ -1679,8 +1751,8 @@
       });
     });
 
-    const SERVICE_SKILL_IDS = ['trust_discovery', 'consumption_schedule'];
-    const SALES_SKILL_IDS = ['value_objections', 'referral_followup'];
+    const SERVICE_SKILL_IDS = ['trust_discovery', 'consumption_schedule', 'parent_care', 'student_progress'];
+    const SALES_SKILL_IDS = ['value_framing', 'objections', 'closing', 'referral'];
 
     function computeStats(rows) {
       const n = rows.length;
@@ -1923,13 +1995,40 @@
         plugins: [doughnutCenterPlugin]
       });
 
-      // Auto-computed 1-Line Executive Summary
+      // Auto-computed Executive Summary Bullet Points (Strengths vs. Weaknesses)
       const oneLiner = document.getElementById('execOneLiner');
       if (stats.n > 0) {
-        const focusTxt = stats.topDev ? shortBarLabel(stats.topDev[0]) : (lang === 'en' ? 'consistency' : 'الاستمرارية');
-        oneLiner.textContent = lang === 'en'
-          ? `Executive Summary: ${stats.serviceStrong}% of the team has strong Service clarity (${stats.avgMindset.toFixed(1)}/5 avg) and ${confStrong}% are ready for January (${stats.avgConf.toFixed(1)}/5 avg). Top coaching priority: ${focusTxt}.`
-          : `ملخص سريع: ${stats.serviceStrong}% من الفريق عندهم وضوح قوي للسيرفس (${stats.avgMindset.toFixed(1)}/5) و${confStrong}% جاهزين ليناير (${stats.avgConf.toFixed(1)}/5). أبرز أولوية تدريب حالياً: ${focusTxt}.`;
+        const topSvcEntry = Object.entries(stats.serviceCounts).sort((a, b) => b[1] - a[1])[0];
+        const topSalesEntry = Object.entries(stats.salesCounts).sort((a, b) => b[1] - a[1])[0];
+        const lowSalesEntry = Object.entries(stats.salesCounts).sort((a, b) => a[1] - b[1])[0];
+        const gap = stats.avgMindset - stats.avgConf;
+
+        const strBullets = lang === 'en' ? [
+          `${stats.serviceStrong}% of the team rated Service Mindset clarity at 4–5/5 (avg ${stats.avgMindset.toFixed(1)}/5).`,
+          `${stats.readyCnt} of ${stats.n} agents (${confStrong}%) feel ready for January execution.`,
+          topSvcEntry && topSvcEntry[1] > 0 ? `Strongest Service skill: ${shortBarLabel(topSvcEntry[0])} (${topSvcEntry[1]} agent(s)).` : `Core Service foundation is established across respondents.`,
+          topSalesEntry && topSalesEntry[1] > 0 ? `Strongest Sales skill: ${shortBarLabel(topSalesEntry[0])} (${topSalesEntry[1]} agent(s)).` : null
+        ].filter(Boolean) : [
+          `${stats.serviceStrong}% من الفريق قيّموا وضوح السيرفس بـ 4–5 من 5 (متوسط ${stats.avgMindset.toFixed(1)}/5).`,
+          `${stats.readyCnt} من أصل ${stats.n} موظف (${confStrong}%) جاهزون للتنفيذ في يناير.`,
+          topSvcEntry && topSvcEntry[1] > 0 ? `أقوى مهارة سيرفس: ${shortBarLabel(topSvcEntry[0])} (${topSvcEntry[1]} موظف).` : `أساس السيرفس مستقر لدى الفريق.`,
+          topSalesEntry && topSalesEntry[1] > 0 ? `أقوى مهارة سيلز: ${shortBarLabel(topSalesEntry[0])} (${topSalesEntry[1]} موظف).` : null
+        ].filter(Boolean);
+
+        const weakBullets = lang === 'en' ? [
+          stats.topDev ? `Top requested focus area: ${shortBarLabel(stats.topDev[0])} (${stats.topDev[1]} agent(s)).` : `No single coaching bottleneck flagged yet.`,
+          stats.needsCoachCnt > 0 ? `${stats.needsCoachCnt} agent(s) rated January readiness at 1–2/5 — prioritize 1-on-1 coaching.` : `${stats.developingCnt} agent(s) are still developing (3/5) and need targeted practice.`,
+          gap >= 0.4 ? `Gap detected: Service clarity (${stats.avgMindset.toFixed(1)}) exceeds Sales confidence (${stats.avgConf.toFixed(1)}).` : null,
+          lowSalesEntry ? `Least selected Sales skill: ${shortBarLabel(lowSalesEntry[0])} (${lowSalesEntry[1]} agent(s)).` : null
+        ].filter(Boolean) : [
+          stats.topDev ? `أكثر نقطة محتاجة تدريب: ${shortBarLabel(stats.topDev[0])} (${stats.topDev[1]} موظف).` : `مفيش نقطة ضعف واحدة مجمّع عليها حالياً.`,
+          stats.needsCoachCnt > 0 ? `${stats.needsCoachCnt} موظف تقييمهم 1–2 في جاهزية يناير — أولوية لمتابعة 1-on-1.` : `${stats.developingCnt} موظف في مرحلة التطوير (3/5) ومحتاجين ممارسة عملية.`,
+          gap >= 0.4 ? `فجوة واضحة: وضوح السيرفس (${stats.avgMindset.toFixed(1)}) أعلى من ثقة السيلز (${stats.avgConf.toFixed(1)}).` : null,
+          lowSalesEntry ? `أقل مهارة سيلز اختياراً: ${shortBarLabel(lowSalesEntry[0])} (${lowSalesEntry[1]} موظف).` : null
+        ].filter(Boolean);
+
+        document.getElementById('execStrengthsList').innerHTML = strBullets.map(b => `<li>${b}</li>`).join('');
+        document.getElementById('execWeakList').innerHTML = weakBullets.map(b => `<li>${b}</li>`).join('');
         oneLiner.classList.remove('hidden');
       } else {
         oneLiner.classList.add('hidden');
@@ -2149,11 +2248,23 @@
         return;
       }
       showToast(lang === 'en' ? 'Generating high-res PNG...' : 'جاري تجهيز صورة التقرير...');
-      const canvas = await html2canvas(area, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
-      const link = document.createElement('a');
-      link.download = `SS_Team_Insights_${new Date().toISOString().slice(0, 10)}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      area.classList.add('exporting');
+      await new Promise(r => setTimeout(r, 80));
+      try {
+        const canvas = await html2canvas(area, {
+          scale: 2,
+          backgroundColor: '#f4f7fb',
+          useCORS: true,
+          logging: false,
+          ignoreElements: el => el.classList && el.classList.contains('no-print')
+        });
+        const link = document.createElement('a');
+        link.download = `SS_Team_Insights_${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } finally {
+        area.classList.remove('exporting');
+      }
     });
 
     // Export CSV
