@@ -6,6 +6,7 @@
   <title>SS Team Reflection &amp; Readiness Portal</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
@@ -64,6 +65,29 @@
     }
     html[lang="en"] body {
       font-family: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+    }
+    /* Keep overall page layout anchored (no jump on AR<->EN), while fixing English text direction, dots & parentheses */
+    html[lang="en"] #execStrengthsList,
+    html[lang="en"] #execWeakList,
+    html[lang="en"] #insightsList,
+    html[lang="en"] #execOneLiner ul li,
+    html[lang="en"] #reportCaptureArea p,
+    html[lang="en"] #evalCaptureArea p {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+    html[lang="en"] #execStrengthsList,
+    html[lang="en"] #execWeakList {
+      padding-left: 1.15rem;
+      padding-right: 0;
+    }
+    /* Ensure crisp connected Arabic ligatures everywhere */
+    [data-i18n], li, td, th, label, h1, h2, h3, p {
+      letter-spacing: 0;
+    }
+    .ltr {
+      letter-spacing: 0.02em;
     }
     .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'Inter', sans-serif; }
     .hero-bg {
@@ -324,14 +348,14 @@
                 <span class="w-2 h-2 rounded-full bg-teal-600"></span>
                 <span data-i18n="execStrHead">نقاط القوة (Strengths)</span>
               </div>
-              <ul id="execStrengthsList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc list-inside"></ul>
+              <ul id="execStrengthsList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc pr-4"></ul>
             </div>
             <div class="bg-rose-50/60 border border-rose-200/80 rounded-xl p-3.5">
               <div class="text-xs font-extrabold text-rose-800 mb-2 flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-rose-600"></span>
                 <span data-i18n="execWeakHead">نقاط تحتاج تحسين (Weaknesses &amp; Focus)</span>
               </div>
-              <ul id="execWeakList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc list-inside"></ul>
+              <ul id="execWeakList" class="space-y-1.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed list-disc pr-4"></ul>
             </div>
           </div>
         </div>
@@ -1638,30 +1662,11 @@
       a.href = url; a.download = `SS_Lead_Evaluations_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click(); URL.revokeObjectURL(url);
     });
-    document.getElementById('evalDownloadPngBtn').addEventListener('click', async () => {
-      const area = document.getElementById('evalCaptureArea');
-      if (typeof html2canvas !== 'function') {
-        showToast(lang === 'en' ? 'Image export unavailable offline.' : 'تعذّر تحميل أداة الصورة.');
-        return;
-      }
-      showToast(lang === 'en' ? 'Generating team report PNG...' : 'جاري تجهيز صورة تقرير الفريق...');
-      area.classList.add('exporting');
-      await new Promise(r => setTimeout(r, 80));
-      try {
-        const canvas = await html2canvas(area, {
-          scale: 2,
-          backgroundColor: '#f4f7fb',
-          useCORS: true,
-          logging: false,
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
-        const link = document.createElement('a');
-        link.download = `SS_Team_Evaluation_${new Date().toISOString().slice(0, 10)}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      } finally {
-        area.classList.remove('exporting');
-      }
+    document.getElementById('evalDownloadPngBtn').addEventListener('click', () => {
+      exportElementToPng(
+        document.getElementById('evalCaptureArea'),
+        `SS_Team_Evaluation_${new Date().toISOString().slice(0, 10)}.png`
+      );
     });
 
     // Fetch Live Data from Google Sheets Apps Script (handles object arrays, wrapped objects, or 2D arrays)
@@ -2006,8 +2011,8 @@
         const strBullets = lang === 'en' ? [
           `${stats.serviceStrong}% of the team rated Service Mindset clarity at 4–5/5 (avg ${stats.avgMindset.toFixed(1)}/5).`,
           `${stats.readyCnt} of ${stats.n} agents (${confStrong}%) feel ready for January execution.`,
-          topSvcEntry && topSvcEntry[1] > 0 ? `Strongest Service skill: ${shortBarLabel(topSvcEntry[0])} (${topSvcEntry[1]} agent(s)).` : `Core Service foundation is established across respondents.`,
-          topSalesEntry && topSalesEntry[1] > 0 ? `Strongest Sales skill: ${shortBarLabel(topSalesEntry[0])} (${topSalesEntry[1]} agent(s)).` : null
+          topSvcEntry && topSvcEntry[1] > 0 ? `Strongest Service skill: ${shortBarLabel(topSvcEntry[0])} (${topSvcEntry[1]} ${topSvcEntry[1] === 1 ? "agent" : "agents"}).` : `Core Service foundation is established across respondents.`,
+          topSalesEntry && topSalesEntry[1] > 0 ? `Strongest Sales skill: ${shortBarLabel(topSalesEntry[0])} (${topSalesEntry[1]} ${topSalesEntry[1] === 1 ? "agent" : "agents"}).` : null
         ].filter(Boolean) : [
           `${stats.serviceStrong}% من الفريق قيّموا وضوح السيرفس بـ 4–5 من 5 (متوسط ${stats.avgMindset.toFixed(1)}/5).`,
           `${stats.readyCnt} من أصل ${stats.n} موظف (${confStrong}%) جاهزون للتنفيذ في يناير.`,
@@ -2016,10 +2021,10 @@
         ].filter(Boolean);
 
         const weakBullets = lang === 'en' ? [
-          stats.topDev ? `Top requested focus area: ${shortBarLabel(stats.topDev[0])} (${stats.topDev[1]} agent(s)).` : `No single coaching bottleneck flagged yet.`,
-          stats.needsCoachCnt > 0 ? `${stats.needsCoachCnt} agent(s) rated January readiness at 1–2/5 — prioritize 1-on-1 coaching.` : `${stats.developingCnt} agent(s) are still developing (3/5) and need targeted practice.`,
+          stats.topDev ? `Top requested focus area: ${shortBarLabel(stats.topDev[0])} (${stats.topDev[1]} ${stats.topDev[1] === 1 ? "agent" : "agents"}).` : `No single coaching bottleneck flagged yet.`,
+          stats.needsCoachCnt > 0 ? `${stats.needsCoachCnt} ${stats.needsCoachCnt === 1 ? "agent" : "agents"} rated January readiness at 1–2/5 — prioritize 1-on-1 coaching.` : `${stats.developingCnt} ${stats.developingCnt === 1 ? "agent is" : "agents are"} still developing (3/5) and need targeted practice.`,
           gap >= 0.4 ? `Gap detected: Service clarity (${stats.avgMindset.toFixed(1)}) exceeds Sales confidence (${stats.avgConf.toFixed(1)}).` : null,
-          lowSalesEntry ? `Least selected Sales skill: ${shortBarLabel(lowSalesEntry[0])} (${lowSalesEntry[1]} agent(s)).` : null
+          lowSalesEntry ? `Least selected Sales skill: ${shortBarLabel(lowSalesEntry[0])} (${lowSalesEntry[1]} ${lowSalesEntry[1] === 1 ? "agent" : "agents"}).` : null
         ].filter(Boolean) : [
           stats.topDev ? `أكثر نقطة محتاجة تدريب: ${shortBarLabel(stats.topDev[0])} (${stats.topDev[1]} موظف).` : `مفيش نقطة ضعف واحدة مجمّع عليها حالياً.`,
           stats.needsCoachCnt > 0 ? `${stats.needsCoachCnt} موظف تقييمهم 1–2 في جاهزية يناير — أولوية لمتابعة 1-on-1.` : `${stats.developingCnt} موظف في مرحلة التطوير (3/5) ومحتاجين ممارسة عملية.`,
@@ -2240,31 +2245,72 @@
       return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    // Export PNG Screenshot
-    document.getElementById('downloadPngBtn').addEventListener('click', async () => {
-      const area = document.getElementById('reportCaptureArea');
-      if (typeof html2canvas !== 'function') {
-        showToast(lang === 'en' ? 'Image export unavailable offline.' : 'تعذّر تحميل أداة الصورة.');
-        return;
-      }
+    // Unified high-res PNG exporter: uses html-to-image (native browser shaping for Arabic & bidi) with html2canvas fallback
+    async function exportElementToPng(area, filename) {
       showToast(lang === 'en' ? 'Generating high-res PNG...' : 'جاري تجهيز صورة التقرير...');
       area.classList.add('exporting');
-      await new Promise(r => setTimeout(r, 80));
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+      await new Promise(r => setTimeout(r, 120));
       try {
-        const canvas = await html2canvas(area, {
-          scale: 2,
-          backgroundColor: '#f4f7fb',
-          useCORS: true,
-          logging: false,
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        let dataUrl = '';
+        if (window.htmlToImage && typeof window.htmlToImage.toPng === 'function') {
+          dataUrl = await window.htmlToImage.toPng(area, {
+            pixelRatio: 2,
+            backgroundColor: '#f4f7fb',
+            cacheBust: true,
+            filter: (node) => !(node.classList && node.classList.contains('no-print'))
+          });
+        } else if (typeof html2canvas === 'function') {
+          const canvas = await html2canvas(area, {
+            scale: 2,
+            backgroundColor: '#f4f7fb',
+            useCORS: true,
+            logging: false,
+            ignoreElements: el => el.classList && el.classList.contains('no-print')
+          });
+          dataUrl = canvas.toDataURL('image/png');
+        } else {
+          showToast(lang === 'en' ? 'Image export unavailable offline.' : 'تعذّر تحميل أداة الصورة.');
+          return;
+        }
         const link = document.createElement('a');
-        link.download = `SS_Team_Insights_${new Date().toISOString().slice(0, 10)}.png`;
-        link.href = canvas.toDataURL('image/png');
+        link.download = filename;
+        link.href = dataUrl;
         link.click();
+        showToast(lang === 'en' ? 'Report PNG downloaded!' : 'تم تحميل صورة التقرير بنجاح ✓');
+      } catch (err) {
+        // Fallback to html2canvas if html-to-image encounters a font/CORS edge case
+        if (typeof html2canvas === 'function') {
+          try {
+            const canvas = await html2canvas(area, {
+              scale: 2,
+              backgroundColor: '#f4f7fb',
+              useCORS: true,
+              logging: false,
+              ignoreElements: el => el.classList && el.classList.contains('no-print')
+            });
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast(lang === 'en' ? 'Report PNG downloaded!' : 'تم تحميل صورة التقرير بنجاح ✓');
+            return;
+          } catch (fallbackErr) {}
+        }
+        showToast(lang === 'en' ? 'Could not export image.' : 'تعذّر تصدير الصورة.');
       } finally {
         area.classList.remove('exporting');
       }
+    }
+
+    // Export PNG Screenshot
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      exportElementToPng(
+        document.getElementById('reportCaptureArea'),
+        `SS_Team_Insights_${new Date().toISOString().slice(0, 10)}.png`
+      );
     });
 
     // Export CSV
