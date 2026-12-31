@@ -1515,7 +1515,7 @@ html[data-theme="dark"] .exec-chart-card {
               </div>
               <div id="leaderboardGrid" class="hero-top3-list"></div>
               <div class="text-[9.5px] text-white/65 text-center pt-0.5 leading-tight">
-                Cash 35% · CC 25% · FT 20% · EC 10% · Paid 10%
+                Cash 30% · CC 25% · FT 25% · EC 20% <span style="opacity:.55;">· v29</span>
               </div>
             </aside>
           </div>
@@ -9508,8 +9508,8 @@ alter table public.students add column if not exists interest_rank text;`;
         const cashPctRaw = getAgentCashPct(agent);
         const cashPctScore = Math.min(100, cashPctRaw);
         const paidScore = Math.min(100, k.paid * 15);
-        // New V28 Formula: Cash 35% + CC 25% + FT 20% + EC 10% + Paid 10% = 100% (No Contact/Coverage)
-        const totalScore = Math.round(cashPctScore * 0.35 + ccPct * 0.25 + ftPct * 0.20 + ecPct * 0.10 + paidScore * 0.10);
+        // New V29 Formula: Cash 30% + CC 25% + FT 25% + EC 20% = 100% (No Contact/Coverage, No Paid)
+        const totalScore = Math.round(cashPctScore * 0.30 + ccPct * 0.25 + ftPct * 0.25 + ecPct * 0.20);
         return { agent, cashPct: cashPctRaw, ccPct, ftPct, ecPct, paid: k.paid, totalScore, totalStudents: k.total };
       };
 
@@ -9526,7 +9526,7 @@ alter table public.students add column if not exists interest_rank text;`;
           const cleanName = escapeHtml(String(r.agent || '').replace(/^EGSS-|^EGCC-/i, ''));
           const barW = Math.max(12, Math.min(100, Math.round((r.totalScore / maxScore) * 100)));
           return `
-            <div class="top3-v-card" title="Cash ${r.cashPct}% · CC ${r.ccPct}% · FT ${r.ftPct}% · EC ${r.ecPct}% · Paid ${r.paid}">
+            <div class="top3-v-card" title="Cash ${r.cashPct}% · CC ${r.ccPct}% · FT ${r.ftPct}% · EC ${r.ecPct}%">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="text-sm leading-none">${medals[i]}</span>
